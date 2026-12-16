@@ -1,0 +1,34 @@
+{
+  "bottom": "rubber outsole, ABS heel",
+  "colorways": [
+    "taupe",
+    "black"
+  ],
+  "components": [
+    "inside zip"
+  ],
+  "construction": "cemented",
+  "gender": "women",
+  "heel_height_mm": 55,
+  "hts_number": "6403.91.90",
+  "lining": "leather",
+  "name": "Women's suede ankle boot, block heel",
+  "not_applicable_lines": [
+    "Adornments / trims",
+    "Laces",
+    "Midsole / wedge"
+  ],
+  "notes": null,
+  "size_scale": "US women",
+  "sizes": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "style_id": "S02",
+  "target_fob_usd": null,
+  "upper": "cow suede, leather heel cap",
+  "upper_thickness": "1.2-1.4 mm"
+}

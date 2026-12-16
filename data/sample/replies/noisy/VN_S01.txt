@@ -1,0 +1,54 @@
+From: Lotus River Footwear Co. (fictional) <sales@lotusriver.example>
+Subject: Quotation Q-VN_S01
+
+Dear Sir/Madam,
+
+Please find below our offer Q-VN_S01 for style S01.
+
+Prices in USD, per pair
+
+UPPER
+  Upper - main: 1.525 sqft +8% @ 2.90 = 4.78
+  Lining: 1.433 sqft +6% @ 0.84 = 1.28
+  Insock: 1 pair +2% @ 0.77 = 0.79
+  Backer/reinforce: 0.59 sqft +5% @ 0.36 = 0.22
+  Counter: 1 pair +3% @ 0.28 = 0.29
+  Thread: 17.298 metre +0% @ 0.01 = 0.17
+  Tapes: 1.201 metre +0% @ 0.05 = 0.06
+  Logo/trim: 2 piece +0% @ 0.33 = 0.66
+  Subtotal                                                                    8.24
+BOTTOM
+  Outsole: 1 pair +0% @ 1.82 = 1.82
+  Insole board: 0.451 sqft +8% @ 0.63 = 0.31
+  Heel: 1 pair +1% @ 0.23 = 0.23
+  Top-piece: 1 pair +1% @ 0.09 = 0.09
+  Cement & primer: 25 gram +0% @ 0.01 = 0.25
+  Subtotal                                                                    2.70
+PACKING
+  Inner box: 1 piece +0% @ 0.57 = 0.57
+  Tissue / stuffing: 2 piece +0% @ 0.03 = 0.06
+  Labels+hangtag: 1 set +0% @ 0.12 = 0.12
+  Poly bags: 1 piece +0% @ 0.04 = 0.04
+  Export carton (per pr): 0.083 piece +0% @ 1.25 = 0.10
+  Subtotal                                                                    0.89
+LABOUR
+  Cutting                               6.8 min @   0.0550         0.37
+  Stitching                            18.4 min @   0.0550         1.01
+  Lasting                                16 min @   0.0550         0.88
+  Finishing                             7.8 min @   0.0550         0.43
+  Subtotal                                                                    2.70
+OTHER
+  Factory overhead                 11.5% on materials + labour                            1.57
+  Factory profit                   7.5% on total cost incl. overhead                      1.21
+  Mold / tooling amortization      no tooling (existing molds)                            0.00
+  Testing                          per test plan                                          0.12
+  Commissions (if any)             none                                                   0.00
+TOTAL FOB                                                                                17.43
+
+
+Regarding terms, Currency: USD (Quoted in USD; no exchange exposure); Quantity: 2,400 prs; Size run: US women 5:200, 6:400, 7:600, 8:600, 9:400, 10:200; Valid until: 2027-01-31; Payment: 30% deposit, 70% against copy B/L; Incoterm: FOB Ho Chi Minh City (Cat Lai); Tooling amortized over: 8,000 prs; Mold ownership: Molds become the buyer's property once amortized (stated in this quote); MOQ: 1,000 prs; Lead time: 75 days.
+
+Pls revert at the earliest. Samples can be sent on confirmation.
+
+Best regards,
+Lotus River Footwear Co. (fictional)

@@ -1,0 +1,23 @@
+# Claude models for session 2. Model ids and prices checked against the Claude API docs on 2026-12-15.
+# Prices: US dollars per million tokens, standard first-party rates. The Batch API bills half of these.
+
+[use]
+reader = "claude-opus-5-5"     # reads supplier replies; only model with every landed cost exact (RESULTS.md)
+writer = "claude-sonnet-5-5"   # drafts the award memo and clarification questions
+effort = "low"                 # output_config.effort for every call; extraction needs little thinking
+
+[budget]
+cap_usd = 10.00                # session cap: stop and ask the owner before going past it
+ledger = "out/api_spend.jsonl" # one line per call: model, tokens, dollars; never holds the key
+
+[prices.claude-haiku-5-5]   # ponytail: rate for prompts up to 100K tokens ($0.50 / $2.50 above); reads here are ~1K. Add a tier if prompts grow.
+input = 0.10
+output = 0.50
+
+[prices.claude-sonnet-5-5]
+input = 2.00
+output = 10.00
+
+[prices.claude-opus-5-5]
+input = 4.00
+output = 20.00

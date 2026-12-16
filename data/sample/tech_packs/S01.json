@@ -1,0 +1,40 @@
+{
+  "bottom": "rubber outsole, stacked heel",
+  "colorways": [
+    "black",
+    "nude"
+  ],
+  "components": [
+    "grosgrain bow",
+    "binding tape"
+  ],
+  "construction": "cemented",
+  "gender": "women",
+  "heel_height_mm": 15,
+  "hts_number": "6403.99.90",
+  "lining": "pigskin",
+  "name": "Women's leather ballet flat",
+  "not_applicable_lines": [
+    "Box toe",
+    "Filler",
+    "Hardware (eyelets / buckles / zips)",
+    "Laces",
+    "Midsole / wedge",
+    "Shank",
+    "Upper material 2"
+  ],
+  "notes": null,
+  "size_scale": "US women",
+  "sizes": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "style_id": "S01",
+  "target_fob_usd": null,
+  "upper": "nappa leather",
+  "upper_thickness": "1.0-1.2 mm"
+}

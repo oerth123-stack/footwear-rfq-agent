@@ -1,0 +1,156 @@
+[
+  {
+    "address": "Lot B4, Tan Uyen Industrial Park, Binh Duong, Vietnam",
+    "country": "VN",
+    "currency": "USD",
+    "factory_id": "VN",
+    "labor_rate_per_minute": "0.0550",
+    "lead_time_days": 75,
+    "monthly_capacity_pairs": 60000,
+    "moq_tiers": [
+      {
+        "fob_adjustment": "0.06",
+        "min_pairs": 1000
+      },
+      {
+        "fob_adjustment": "0",
+        "min_pairs": 3000
+      }
+    ],
+    "name": "Lotus River Footwear Co. (fictional)",
+    "new_factory": false,
+    "origin_port": "Ho Chi Minh City (Cat Lai)"
+  },
+  {
+    "address": "Plot 27, Industrial Area, Bhiwandi, Maharashtra 421302, India",
+    "country": "IN",
+    "currency": "INR",
+    "factory_id": "INA",
+    "labor_rate_per_minute": "2.1000",
+    "lead_time_days": 90,
+    "monthly_capacity_pairs": 30000,
+    "moq_tiers": [
+      {
+        "fob_adjustment": "0.08",
+        "min_pairs": 600
+      },
+      {
+        "fob_adjustment": "0",
+        "min_pairs": 1500
+      }
+    ],
+    "name": "Saffron Welt Exports Pvt. Ltd. (fictional)",
+    "new_factory": false,
+    "origin_port": "Nhava Sheva"
+  },
+  {
+    "address": "No. 14, Industrial Estate, Ranipet, Tamil Nadu 632403, India",
+    "country": "IN",
+    "currency": "INR",
+    "factory_id": "INB",
+    "labor_rate_per_minute": "1.9000",
+    "lead_time_days": 85,
+    "monthly_capacity_pairs": 15000,
+    "moq_tiers": [
+      {
+        "fob_adjustment": "0.05",
+        "min_pairs": 1200
+      },
+      {
+        "fob_adjustment": "0",
+        "min_pairs": 2500
+      }
+    ],
+    "name": "Indigo Last Works (fictional)",
+    "new_factory": true,
+    "origin_port": "Chennai"
+  },
+  {
+    "address": "Rua da Indústria 210, 4520-115 Santa Maria da Feira, Portugal",
+    "country": "PT",
+    "currency": "EUR",
+    "factory_id": "PT",
+    "labor_rate_per_minute": "0.2100",
+    "lead_time_days": 60,
+    "monthly_capacity_pairs": 12000,
+    "moq_tiers": [
+      {
+        "fob_adjustment": "0.10",
+        "min_pairs": 300
+      },
+      {
+        "fob_adjustment": "0",
+        "min_pairs": 800
+      }
+    ],
+    "name": "Atlântico Calçado Fino, Lda. (fictional)",
+    "new_factory": false,
+    "origin_port": "Leixões"
+  },
+  {
+    "address": "Building 3, Industrial Road, Houjie Town, Dongguan, Guangdong, China",
+    "country": "CN",
+    "currency": "USD",
+    "factory_id": "CN",
+    "labor_rate_per_minute": "0.0800",
+    "lead_time_days": 70,
+    "monthly_capacity_pairs": 80000,
+    "moq_tiers": [
+      {
+        "fob_adjustment": "0.05",
+        "min_pairs": 1200
+      },
+      {
+        "fob_adjustment": "0",
+        "min_pairs": 3000
+      }
+    ],
+    "name": "Pearl Delta Shoe Manufacturing Ltd. (fictional)",
+    "new_factory": false,
+    "origin_port": "Yantian (Shenzhen)"
+  },
+  {
+    "address": "Lot 88, Special Economic Zone, Phnom Penh, Cambodia",
+    "country": "KH",
+    "currency": "USD",
+    "factory_id": "KH",
+    "labor_rate_per_minute": "0.0400",
+    "lead_time_days": 80,
+    "monthly_capacity_pairs": 25000,
+    "moq_tiers": [
+      {
+        "fob_adjustment": "0.06",
+        "min_pairs": 1200
+      },
+      {
+        "fob_adjustment": "0",
+        "min_pairs": 3600
+      }
+    ],
+    "name": "Angkor Stitch Footwear Co., Ltd. (fictional)",
+    "new_factory": false,
+    "origin_port": "Sihanoukville"
+  },
+  {
+    "address": "Blvd. Industrial 1450, Parque Industrial, 37490 León, Guanajuato, Mexico",
+    "country": "MX",
+    "currency": "MXN",
+    "factory_id": "MX",
+    "labor_rate_per_minute": "1.6000",
+    "lead_time_days": 45,
+    "monthly_capacity_pairs": 10000,
+    "moq_tiers": [
+      {
+        "fob_adjustment": "0.08",
+        "min_pairs": 500
+      },
+      {
+        "fob_adjustment": "0",
+        "min_pairs": 1200
+      }
+    ],
+    "name": "Bajío Calzado Artesanal, S.A. de C.V. (fictional)",
+    "new_factory": false,
+    "origin_port": "León, Guanajuato (truck to Laredo)"
+  }
+]

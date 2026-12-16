@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ q.quote_id }}{% endblock %}
+{% block body %}
+<h1>Quote {{ q.quote_id }} · {{ names[q.factory_id] }} · style {{ q.style_id }}</h1>
+<p class="meta">Source: {{ source }}{% if record and record.document %} · document {{ record.document }}{% endif %} · received {{ q.received }} · <a href="/quotes/{{ q.quote_id }}/edit">Correct by hand</a> · <a href="/style/{{ q.style_id }}">Back to {{ q.style_id }}</a></p>
+
+{% if saved %}<div class="ok" role="status">Saved. The engine repriced it everywhere.</div>{% endif %}
+<div class="cols">
+<div>
+<h2>Landed (USD, engine)</h2>
+<table><tbody>
+<tr><td>FOB / pair</td><td class="n">{{ lnd.rebased.fob_usd|money if lnd.rebased else "—" }}</td></tr>
+<tr><td>Landed / pair</td><td class="n">{{ lnd.landed_per_pair|money }}</td></tr>
+<tr><td>Landed / style ({{ "{:,}".format(lnd.quantity_pairs) }} pairs)</td><td class="n">{{ lnd.landed_per_style|money }}</td></tr>
+<tr><td>State</td><td>{% if lnd.landed_per_pair is none %}withheld: {{ lnd.withheld|join("; ") }}{% elif not lnd.final %}incomplete: {{ (c.fob.missing_lines + c.fob.missing_conditions)|join(", ") }}{% else %}complete{% endif %}</td></tr>
+{% for n in lnd.notes %}<tr><td colspan="2" class="note">{{ n }}</td></tr>{% endfor %}
+</tbody></table>
+</div>
+<div>
+<h2>Flags</h2>
+{% if flags %}
+<table><thead><tr><th>Code</th><th>Line</th><th>Detail</th></tr></thead><tbody>
+{% for f in flags %}<tr><td class="flag">{{ f.code.value }}</td><td>{{ f.line or "" }}</td><td>{{ f.detail }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>None.</p>{% endif %}
+</div>
+</div>
+
+<h2>C-1 lines ({{ q.conditions.currency.currency if q.conditions.currency else "currency missing" }} per {{ "dozen" if q.breakdown.pairs_per_price_unit == 12 else "pair" }}, as quoted)</h2>
+<table>
+<thead><tr><th>Block</th><th>Line</th><th>State</th><th class="n">Quoted</th><th class="n">Validated</th><th>Source row in the reply</th></tr></thead>
+<tbody>
+{% for lc in c.lines %}
+<tr>
+  <td>{{ lc.block }}</td><td>{{ lc.name }}</td>
+  <td>{{ lc.state.value|replace("_"," ") }}</td>
+  <td class="n">{{ lc.quoted|money if lc.quoted is not none else "—" }}</td>
+  <td class="n">{{ lc.validated|money if lc.validated is not none else "—" }}</td>
+  <td class="muted">{{ sources.get(lc.name, "") }}</td>
+</tr>
+{% endfor %}
+<tr><td></td><td class="win">FOB</td><td>{{ "final" if c.fob.is_final else "incomplete" }}</td><td class="n win">{{ c.fob.quoted|money }}</td><td class="n win">{{ c.fob.validated|money }}</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Conditions</h2>
+<table><thead><tr><th>Condition</th><th>Value</th><th>Source row</th></tr></thead><tbody>
+{% set cd = q.conditions %}
+<tr><td>{{ conditions.currency }}</td><td>{{ (cd.currency.currency ~ " · " ~ (cd.currency.exchange_basis or "no basis")) if cd.currency else "missing" }}</td><td class="muted">{{ terms.currency.source if terms else "" }}</td></tr>
+<tr><td>{{ conditions.quantity_pairs }}</td><td>{{ "{:,}".format(cd.quantity_pairs) if cd.quantity_pairs else "missing" }}</td><td class="muted">{{ terms.quantity_pairs.source if terms else "" }}</td></tr>
+<tr><td>{{ conditions.size_run }}</td><td>{{ (cd.size_run.scale ~ ": " ~ cd.size_run.pairs|dictsort|map("join", ":")|join(", ")) if cd.size_run else "missing" }}</td><td></td></tr>
+<tr><td>{{ conditions.validity_date }}</td><td>{{ cd.validity_date or "missing" }}</td><td class="muted">{{ terms.validity_date.source if terms else "" }}</td></tr>
+<tr><td>{{ conditions.payment_terms }}</td><td>{{ cd.payment_terms or "missing" }}</td><td class="muted">{{ terms.payment_terms.source if terms else "" }}</td></tr>
+<tr><td>{{ conditions.incoterm }}</td><td>{{ (cd.incoterm.term ~ " " ~ (cd.incoterm.port or "no port")) if cd.incoterm else "missing" }}</td><td class="muted">{{ terms.incoterm.source if terms else "" }}</td></tr>
+<tr><td>{{ conditions.tooling_amortization_volume }}</td><td>{{ "{:,}".format(cd.tooling_amortization_volume) if cd.tooling_amortization_volume else "missing" }}</td><td class="muted">{{ terms.tooling_amortization_pairs.source if terms else "" }}</td></tr>
+<tr><td>{{ conditions.mold_ownership }}</td><td>{{ cd.mold_ownership or "missing" }}</td><td class="muted">{{ terms.mold_ownership.source if terms else "" }}</td></tr>
+<tr><td>MOQ (quoted)</td><td>{{ q.quoted_moq_pairs or "—" }}</td><td class="muted">{{ terms.moq_pairs.source if terms else "" }}</td></tr>
+<tr><td>Lead time days (quoted)</td><td>{{ q.quoted_lead_time_days or "—" }}</td><td class="muted">{{ terms.lead_time_days.source if terms else "" }}</td></tr>
+</tbody></table>
+{% if record and record.get("unverified_sources") %}
+<p class="note">Source text the code could not find in the document: {{ record.unverified_sources|join("; ") }}</p>
+{% endif %}
+{% endblock %}

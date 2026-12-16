@@ -1,0 +1,39 @@
+{
+  "bottom": "rubber cupsole",
+  "colorways": [
+    "white",
+    "white/navy"
+  ],
+  "components": [
+    "metal eyelets",
+    "flat laces",
+    "embossed logo"
+  ],
+  "construction": "stitched cupsole",
+  "gender": "men",
+  "heel_height_mm": 30,
+  "hts_number": "6403.99.60",
+  "lining": "textile",
+  "name": "Men's leather court sneaker",
+  "not_applicable_lines": [
+    "Filler",
+    "Heel",
+    "Midsole / wedge",
+    "Shank",
+    "Top-piece"
+  ],
+  "notes": null,
+  "size_scale": "US men",
+  "sizes": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "style_id": "S03",
+  "target_fob_usd": null,
+  "upper": "full-grain leather, suede overlay",
+  "upper_thickness": "1.6-1.8 mm"
+}

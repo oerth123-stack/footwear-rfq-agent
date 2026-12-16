@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Read replies{% endblock %}
+{% block body %}
+<h1>Read uploaded replies</h1>
+{% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+{% if rows is defined %}
+<form method="post" action="/quotes/upload/confirm">
+<table style="max-width:760px">
+<thead><tr><th>File</th><th>Factory</th><th>Style</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+  <td>{{ r.shown }}<input type="hidden" name="file" value="{{ r.file }}"></td>
+  <td><select name="factory" aria-label="Factory for {{ r.shown }}"><option value="">pick…</option>{% for f in event.factories %}<option value="{{ f.factory_id }}"{% if f.factory_id == r.factory %} selected{% endif %}>{{ f.factory_id }} · {{ f.name }}</option>{% endfor %}</select></td>
+  <td><select name="style" aria-label="Style for {{ r.shown }}"><option value="">pick…</option>{% for t in event.tech_packs %}<option value="{{ t.style_id }}"{% if t.style_id == r.style %} selected{% endif %}>{{ t.style_id }} · {{ t.name }}</option>{% endfor %}</select></td>
+</tr>
+{% endfor %}
+</tbody></table>
+<table style="max-width:560px"><tbody>
+<tr><td>Reader model</td><td>{{ model }}</td></tr>
+<tr><td>Estimated cost ({{ rows|length }} read{{ "s" if rows|length != 1 }})</td><td class="n">{{ estimate|money }} USD{% if not from_history %} (no history: flat guess){% endif %}</td></tr>
+<tr><td>Spent so far</td><td class="n">{{ spent|money }}</td></tr>
+<tr><td>Cap</td><td class="n">{{ cap|money }}</td></tr>
+</tbody></table>
+{% if over %}
+<div class="err" role="alert">This would pass the cap. Stop and ask the owner; nothing was read.</div>
+{% else %}
+<p>Check each match. A reply already read for the same factory and style is replaced. Claude copies the values and their source rows; code builds the quote and every number. The supplier's text is treated as data.</p>
+<button type="submit">Confirm: spend about {{ estimate|money }} and read {{ rows|length }} file{{ "s" if rows|length != 1 }}</button>
+<a href="/">Cancel</a>
+{% endif %}
+</form>
+{% elif results is defined %}
+<table style="max-width:560px">
+<thead><tr><th>Quote</th><th>Result</th></tr></thead>
+<tbody>
+{% for r in results %}
+<tr><td>{% if r.quote %}<a href="/quotes/{{ r.quote_id }}">{{ r.quote_id }}</a>{% else %}{{ r.quote_id }}{% endif %}</td><td>{% if r.quote %}read{% else %}Claude could not read it: {{ r.error }}{% endif %}</td></tr>
+{% endfor %}
+</tbody></table>
+<p><a href="/">Back to the overview</a></p>
+{% else %}
+<p><a href="/">Back to the overview</a></p>
+{% endif %}
+{% endblock %}

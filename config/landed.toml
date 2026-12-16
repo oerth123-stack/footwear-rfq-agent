@@ -1,0 +1,230 @@
+# Landed-cost inputs for the sample RFP. Dated; every value is CONFIRM with owner.
+# Rules: DECISIONS.md "Checkpoint 3". Research: docs/us-import-charges-2026-12-15.md.
+# A rate left empty ("") means "not sourced": landed cost is withheld with that reason, never zero.
+
+as_of = 2027-02-01                  # the RFP decision date; every rate below is read as of this day
+hts_export = "data/hts/ch64.json"   # USITC chapter 64, pulled 2026-12-15 (data/hts/SOURCE.md)
+
+# --- Exchange rates. per_usd: foreign units per USD. usd_per: USD per foreign unit. -------------
+# Sample rates for the demo, not market quotes.                              # CONFIRM with owner
+[[fx]]
+currency = "INR"
+rate = "84.00"
+direction = "per_usd"
+source = "sample rate (not a market quote)"
+[[fx]]
+currency = "MXN"
+rate = "17.50"
+direction = "per_usd"
+source = "sample rate (not a market quote)"
+[[fx]]
+currency = "EUR"
+rate = "1.087"
+direction = "usd_per"
+source = "sample rate (not a market quote)"
+
+# --- HTS classification per style, by USD FOB value per pair: value_over < FOB <= value_not_over.
+# Fable's picks from the USITC export; all CONFIRM with owner (questions in DECISIONS.md).
+[[hts]]
+style = "S01"                       # leather ballet flat, rubber sole
+hts8 = "6403.99.75"
+value_not_over = "2.50"
+[[hts]]
+style = "S01"
+hts8 = "6403.99.90"
+value_over = "2.50"
+[[hts]]
+style = "S02"                       # women's suede ankle boot
+hts8 = "6403.91.90"
+[[hts]]
+style = "S03"                       # men's leather court sneaker
+hts8 = "6403.99.60"
+[[hts]]
+style = "S04"                       # men's Goodyear-welt derby, leather sole
+hts8 = "6403.59.30"
+[[hts]]
+style = "S05"                       # kids' canvas vulcanized sneaker with foxing (6404.11)
+hts8 = "6404.11.59"
+value_not_over = "3.00"
+[[hts]]
+style = "S05"
+hts8 = "6404.11.79"
+value_over = "3.00"
+value_not_over = "6.50"
+[[hts]]
+style = "S05"
+hts8 = "6404.11.89"
+value_over = "6.50"
+value_not_over = "12.00"
+[[hts]]
+style = "S05"
+hts8 = "6404.11.90"
+value_over = "12.00"
+[[hts]]
+style = "S06"                       # molded EVA slide, uppers > 90% plastics
+hts8 = "6402.99.31"
+
+# --- Additional tariffs, each on the customs value, summed (never compounded). ----------------
+# kind: additive = rate x value; top_up_to = max(0, rate x value - base duty).
+# applies_when: always | not_usmca.
+[[tariff]]
+name = "Section 301 forced-labor additional duty"
+country = "VN"
+kind = "additive"
+rate = "0.125"
+heading = "9903.05.xx (range 9903.05.20-.84)"
+effective_from = 2026-07-24
+applies_when = "always"
+source = "https://www.federalregister.gov/documents/full_text/text/2026/07/28/2026-15181.txt"  # CONFIRM with owner
+[[tariff]]
+name = "Section 301 forced-labor additional duty"
+country = "IN"
+kind = "additive"
+rate = "0.10"
+heading = "9903.05.xx (range 9903.05.20-.84)"
+effective_from = 2026-07-24
+applies_when = "always"
+source = "https://www.federalregister.gov/documents/full_text/text/2026/07/28/2026-15181.txt"  # CONFIRM with owner
+[[tariff]]
+name = "Section 301 forced-labor additional duty"
+country = "KH"
+kind = "additive"
+rate = "0.10"
+heading = "9903.05.xx (range 9903.05.20-.84)"
+effective_from = 2026-07-24
+applies_when = "always"
+source = "https://www.federalregister.gov/documents/full_text/text/2026/07/28/2026-15181.txt"  # CONFIRM with owner
+[[tariff]]
+name = "Section 301 forced-labor additional duty"
+country = "CN"
+kind = "additive"
+rate = "0.125"
+heading = "9903.05.31"
+effective_from = 2026-07-24
+applies_when = "always"
+# Rate and heading per owner (2026-12-15); the FR notice text does not name China, so not primary-verified.
+source = "https://www.federalregister.gov/documents/full_text/text/2026/07/28/2026-15181.txt"  # CONFIRM with owner
+[[tariff]]
+name = "Section 301 China List 4A"
+country = "CN"
+kind = "additive"
+rate = "0.075"
+heading = "9903.88.15"
+effective_from = 2020-02-14
+applies_when = "always"
+# 84 FR 43304 Annex A, p. 43320; rate 85 FR 3741. Lines on List 4B (Annex C, never imposed):
+# 6403.99.75, 6404.11.59, 6402.99.31 pay 0%. Detail: docs/china-301-lists-2026-12-15.md
+hts8 = ["6403.59.30", "6403.91.90", "6403.99.60", "6403.99.90", "6404.11.79", "6404.11.89", "6404.11.90"]
+source = "https://www.govinfo.gov/content/pkg/FR-2019-08-20/pdf/2019-17865.pdf"  # CONFIRM with owner
+[[tariff]]
+name = "Section 301 forced-labor additional duty (MFN-netted to 10%)"
+country = "PT"
+kind = "top_up_to"
+rate = "0.10"
+heading = "9903.05.xx (range 9903.05.20-.84)"
+effective_from = 2026-07-24
+applies_when = "always"
+source = "https://www.federalregister.gov/documents/full_text/text/2026/07/28/2026-15181.txt"  # CONFIRM with owner
+[[tariff]]
+name = "Section 301 forced-labor additional duty"
+country = "MX"
+kind = "additive"
+rate = "0.10"
+heading = "9903.05.xx (USMCA goods exempt, 9903.05.94)"
+effective_from = 2026-07-24
+applies_when = "not_usmca"
+source = "https://www.federalregister.gov/documents/full_text/text/2026/07/28/2026-15181.txt"  # CONFIRM with owner
+
+# --- Entry fees. One formal entry per style per factory for the order quantity. -----------------
+[fees]
+mpf_rate = "0.003464"
+mpf_min_usd = "34.58"
+mpf_max_usd = "670.86"
+mpf_source = "https://public-inspection.federalregister.gov/2026-15530.pdf"  # CBP Dec. 26-14, FY2027  # CONFIRM with owner
+hmf_rate = "0.00125"                # ocean shipments only
+hmf_source = "https://www.ecfr.gov/current/title-19/chapter-I/part-24/subpart-C/section-24.24"  # CONFIRM with owner
+insurance_rate_of_fob = "0.003"     # ASSUMPTION  # CONFIRM with owner
+
+# --- USMCA. When true: duty Free (special program S), not_usmca tariffs skipped, MPF exempt. ----
+[usmca]
+MX = true                           # ASSUMPTION: certification required; MPF exemption unverified  # CONFIRM with owner
+
+# --- Lanes: door-to-door ex-factory to the buyer's US warehouse. ASSUMPTIONS, not quotes. -------
+# CONFIRM with owner. Every factory has an air lane for the delivery-pulled-forward scenario.
+[[lane]]
+factory = "VN"
+mode = "ocean"
+freight_usd_per_pair = "0.55"
+transit_days = 32
+default = true
+[[lane]]
+factory = "CN"
+mode = "ocean"
+freight_usd_per_pair = "0.50"
+transit_days = 28
+default = true
+[[lane]]
+factory = "KH"
+mode = "ocean"
+freight_usd_per_pair = "0.60"
+transit_days = 36
+default = true
+[[lane]]
+factory = "INA"
+mode = "ocean"
+freight_usd_per_pair = "0.70"
+transit_days = 40
+default = true
+[[lane]]
+factory = "INB"
+mode = "ocean"
+freight_usd_per_pair = "0.75"
+transit_days = 44
+default = true
+[[lane]]
+factory = "PT"
+mode = "ocean"
+freight_usd_per_pair = "0.60"
+transit_days = 22
+default = true
+[[lane]]
+factory = "MX"
+mode = "truck"
+freight_usd_per_pair = "0.45"
+transit_days = 6
+default = true
+[[lane]]
+factory = "VN"
+mode = "air"
+freight_usd_per_pair = "4.00"
+transit_days = 7
+[[lane]]
+factory = "CN"
+mode = "air"
+freight_usd_per_pair = "4.00"
+transit_days = 7
+[[lane]]
+factory = "KH"
+mode = "air"
+freight_usd_per_pair = "4.00"
+transit_days = 7
+[[lane]]
+factory = "INA"
+mode = "air"
+freight_usd_per_pair = "4.00"
+transit_days = 7
+[[lane]]
+factory = "INB"
+mode = "air"
+freight_usd_per_pair = "4.00"
+transit_days = 7
+[[lane]]
+factory = "PT"
+mode = "air"
+freight_usd_per_pair = "4.00"
+transit_days = 7
+[[lane]]
+factory = "MX"
+mode = "air"
+freight_usd_per_pair = "4.00"
+transit_days = 7

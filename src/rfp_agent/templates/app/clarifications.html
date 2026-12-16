@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Clarifications{% endblock %}
+{% block body %}
+<h1>Clarifications</h1>
+<p class="meta">One question per gap the cost engine found. Claude's saved draft is used where it matches the gap; otherwise the template. Tick to drop, edit the wording, then export. Export writes files to {{ export }}; nothing is ever sent.</p>
+{% if written is not none %}<div class="ok" role="status">Exported {{ written|length }} file{{ "s" if written|length != 1 }}: {{ written|map("string")|join(", ") }}. Nothing was sent.</div>{% endif %}
+<form method="post" action="/clarifications">
+{% for f in factories %}
+<h2 id="{{ f.fid }}">{{ f.name }} ({{ f.fid }}) · {{ f.questions|length }} question{{ "s" if f.questions|length != 1 }}</h2>
+<table>
+<thead><tr><th>Drop</th><th>Style</th><th>Gap</th><th>Question</th></tr></thead>
+<tbody>
+{% for g in f.questions %}
+<tr>
+  <td><input type="checkbox" name="drop.{{ g.gap_id }}" value="1" id="d_{{ g.gap_id }}" aria-label="Drop question {{ loop.index }} for {{ f.fid }}"{% if g.dropped %} checked{% endif %}></td>
+  <td>{{ g.style_id }}</td>
+  <td><span class="flag">{{ g.code }}</span>{% if g.line %} {{ g.line }}{% endif %}<div class="note">{{ g.detail }}</div></td>
+  <td><label class="sr" for="q_{{ g.gap_id }}">Question {{ loop.index }} for {{ f.fid }}</label><textarea id="q_{{ g.gap_id }}" name="q.{{ g.gap_id }}" rows="3" style="width:100%">{{ g.text }}</textarea><div class="note">{{ "Claude's draft, numbers checked by code" if g.drafted else "template" }}{{ "; not in the saved draft, so ticked to drop" if g.dropped }}</div></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No gaps: nothing to ask.</p>
+{% endfor %}
+<button type="submit">Export files (nothing is sent)</button>
+</form>
+{% endblock %}

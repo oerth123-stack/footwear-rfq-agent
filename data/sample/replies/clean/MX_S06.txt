@@ -1,0 +1,56 @@
+From: Bajío Calzado Artesanal, S.A. de C.V. (fictional) <ventas@bajiocalzado.example>
+Subject: Quotation Q-MX_S06
+
+Dear Sir/Madam,
+
+Please find below our offer Q-MX_S06 for style S06.
+
+Bajío Calzado Artesanal, S.A. de C.V. (fictional)
+Quotation Q-MX_S06 — Style S06
+Prices in MXN, per pair
+
+UPPER
+  Piel corte                          0.525 sqft      9%        19.61        11.22
+  Forro                               0.406 sqft      5%         8.16         3.48
+  Hilo                                3.992 metre     0%         0.18         0.72
+  Adornos                                 1 piece     0%         3.85         3.85
+  Subtotal                                                                   19.27
+BOTTOM
+  Suela                                   1 pair      1%        22.86        23.09
+  Entresuela                              1 pair      0%        17.15        17.15
+  Pegamento / primer                     14 gram      0%         0.17         2.38
+  Subtotal                                                                   42.62
+PACKING
+  Caja individual                         1 piece     0%         5.59         5.59
+  Etiquetas                               1 set       0%         1.79         1.79
+  Bolsas                                  1 piece     0%         0.72         0.72
+  Caja master (por par)               0.083 piece     0%        19.09         1.58
+  Subtotal                                                                    9.68
+LABOUR
+  Corte                                 2.8 min @   1.6000         4.48
+  Pespunte                              3.6 min @   1.6000         5.76
+  Montado                               5.4 min @   1.6000         8.64
+  Adorno y empaque                      3.6 min @   1.6000         5.76
+  Subtotal                                                                   24.64
+OTHER
+  Factory overhead                 13% on materials + labour                             11.25
+  Factory profit                   9.5% on total cost incl. overhead                     10.21
+  Mold / tooling amortization      71,500 / 20,000 prs                                    3.58
+  Testing                          per test plan                                          2.10
+  Commissions (if any)             none                                                   0.00
+TOTAL FCA                                                                               123.34
+
+TERMS
+  Currency: MXN (USD 1 = MXN 17.50, Banxico FIX on PO date)
+  Quantity: 3,600 prs
+  Size run: US women 6:600, 7:900, 8:900, 9:700, 10:500
+  Valid until: 2027-04-30
+  Payment: 50% with PO, 50% at pickup
+  Incoterm: FCA León, Guanajuato (truck to Laredo)
+  Tooling amortized over: 20,000 prs
+  Mold ownership: Molds become the buyer's property once amortized (stated in this quote)
+  MOQ: 500 prs
+  Lead time: 45 days
+
+Best regards,
+Bajío Calzado Artesanal, S.A. de C.V. (fictional)

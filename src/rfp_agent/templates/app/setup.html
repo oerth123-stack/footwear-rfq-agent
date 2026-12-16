@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}RFP setup{% endblock %}
+{% macro f(name, value, cls="", label="", type="text", size="") -%}
+<input type="{{ type }}" name="{{ name }}" id="{{ name }}" value="{{ form[name][0] if form and name in form else value }}"{% if cls %} class="{{ cls }}"{% endif %}{% if size %} size="{{ size }}"{% endif %}{% if label %} aria-label="{{ label }}"{% endif %}>
+{%- endmacro %}
+{% block body %}
+<h1>RFP setup</h1>
+<p class="meta">The buyer fills these in. Save rebuilds the RFQ packages (cover letter PDF, a spec PDF per style, the costing workbook and a zip of them per factory) as files under out/{{ event.rfp_id }}/bid_packages; nothing is sent. Leave the last row's id blank to add nothing.</p>
+{% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+{% if saved %}<div class="ok" role="status">Saved. Wrote {{ saved }} bid-package files; nothing was sent.</div>{% endif %}
+<form method="post" action="/setup">
+<fieldset><legend>RFP</legend>
+<div class="row">
+  <div><label for="rfp_id">RFP id</label><input id="rfp_id" value="{{ event.rfp_id }}" readonly></div>
+  <div><label for="title">Title</label>{{ f("title", event.title, size="48") }}</div>
+  <div><label for="issued">Issued</label>{{ f("issued", event.issued, type="date") }}</div>
+  <div><label for="reply_deadline">Replies due</label>{{ f("reply_deadline", event.reply_deadline, type="date") }}</div>
+  <div><label for="decision_date">Decision date</label>{{ f("decision_date", event.decision_date, type="date") }}</div>
+</div>
+</fieldset>
+
+<h2>Styles and order</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Id</th><th>Name</th><th>Gender</th><th>Construction</th><th>HTS</th><th>Upper</th><th>Upper thickness</th><th>Lining</th><th>Bottom</th><th class="n">Heel (mm)</th><th>Colorways</th><th class="n">Pairs</th><th>Size scale</th><th>Size run (size:pairs)</th><th>Delivery</th></tr></thead>
+<tbody>
+{% for t in event.tech_packs + [None] %}
+{% set i = loop.index0 %}{% set o = orders[t.style_id] if t else None %}{% set p = "s" ~ i ~ "." %}
+<tr>
+  <td>{% if t %}<input name="{{ p }}id" value="{{ t.style_id }}" readonly class="sm" aria-label="Style id">{% else %}{{ f(p ~ "id", "", "sm", "New style id") }}{% endif %}</td>
+  <td>{{ f(p ~ "name", t.name if t else "", "", "Style name") }}</td>
+  <td><select name="{{ p }}gender" aria-label="Gender">{% for g in ["women","men","kids"] %}<option{% if (form[p ~ "gender"][0] if form and (p ~ "gender") in form else (t.gender if t else "")) == g %} selected{% endif %}>{{ g }}</option>{% endfor %}</select></td>
+  <td>{{ f(p ~ "construction", t.construction if t else "", "sm", "Construction") }}</td>
+  <td>{{ f(p ~ "hts", t.hts_number if t else "", "num", "HTS number") }}</td>
+  <td>{{ f(p ~ "upper", t.upper if t else "", "", "Upper") }}</td>
+  <td>{{ f(p ~ "thickness", (t.upper_thickness or "") if t else "", "sm", "Upper thickness") }}</td>
+  <td>{{ f(p ~ "lining", t.lining if t else "", "sm", "Lining") }}</td>
+  <td>{{ f(p ~ "bottom", t.bottom if t else "", "", "Bottom") }}</td>
+  <td>{{ f(p ~ "heel", (t.heel_height_mm or "") if t else "", "num", "Heel height in mm") }}</td>
+  <td>{{ f(p ~ "colorways", t.colorways|join(", ") if t else "", "sm", "Colorways") }}</td>
+  <td>{{ f(p ~ "qty", o.quantity_pairs if o else "", "num", "Quantity in pairs") }}</td>
+  <td>{{ f(p ~ "scale", t.size_scale if t else "", "sm", "Size scale") }}</td>
+  <td>{{ f(p ~ "run", run_text(o.size_run) if o else "", "", "Size run") }}</td>
+  <td>{{ f(p ~ "delivery", o.delivery_date if o else "", "", "Delivery date", "date") }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="note">Upper thickness and heel height go on the style spec; left blank, the spec asks the factory to state what it quotes. The size run must add up to the pairs. A new style also needs HTS value brackets in config/landed.toml before it can be landed; until then its quotes show as withheld.</p>
+
+<h2>Factories</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Id</th><th>Name</th><th>Country</th><th>Address</th><th>Origin port</th><th>Currency</th><th class="n">Labor / min</th><th>MOQ tiers (pairs:adj.)</th><th class="n">Capacity / month</th><th class="n">Lead days</th><th>New</th></tr></thead>
+<tbody>
+{% for x in event.factories + [None] %}
+{% set p = "f" ~ loop.index0 ~ "." %}
+<tr>
+  <td>{% if x %}<input name="{{ p }}id" value="{{ x.factory_id }}" readonly class="sm" aria-label="Factory id">{% else %}{{ f(p ~ "id", "", "sm", "New factory id") }}{% endif %}</td>
+  <td>{{ f(p ~ "name", x.name if x else "", "", "Factory name") }}</td>
+  <td><select name="{{ p }}country" aria-label="Country">{% for c in countries %}<option{% if (x.country if x else "") == c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></td>
+  <td>{{ f(p ~ "address", (x.address or "") if x else "", "", "Factory address", size="40") }}</td>
+  <td>{{ f(p ~ "port", x.origin_port if x else "", "", "Origin port") }}</td>
+  <td><select name="{{ p }}currency" aria-label="Currency">{% for c in currencies %}<option{% if (x.currency if x else "") == c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></td>
+  <td>{{ f(p ~ "labor", x.labor_rate_per_minute if x else "", "sm", "Labor rate per minute") }}</td>
+  <td>{{ f(p ~ "tiers", tiers_text(x) if x else "", "", "MOQ tiers") }}</td>
+  <td>{{ f(p ~ "capacity", x.monthly_capacity_pairs if x else "", "num", "Monthly capacity") }}</td>
+  <td>{{ f(p ~ "lead", x.lead_time_days if x else "", "sm", "Lead time days") }}</td>
+  <td><input type="checkbox" name="{{ p }}new" value="1" aria-label="New factory"{% if x and x.new_factory %} checked{% endif %}></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<button type="submit">Save and write bid packages</button>
+</form>
+
+<h2>Add a factory from its info sheet</h2>
+<p class="meta">Send the factory the <a href="/setup/factory-sheet.xlsx">factory info sheet (.xlsx)</a>. When it comes back filled in, upload it here: the factory is added to the list above (an existing id is replaced) and the bid packages are rewritten.</p>
+<form method="post" action="/setup/factory" enctype="multipart/form-data">
+<label>Factory id <input name="id" class="sm" required pattern="[A-Za-z0-9-]{1,12}"></label>
+<label>Filled-in sheet <input type="file" name="sheet" accept=".xlsx" required></label>
+<label><input type="checkbox" name="new" value="1" checked> New factory (never worked with)</label>
+<button type="submit">Add factory</button>
+</form>
+
+<h2>Replace the order from an order sheet</h2>
+<p class="meta">One row per style, with the columns Style, Quantity (pairs), Size scale, Size run (size:pairs, e.g. <code>7:120, 7.5:180</code>) and Delivery (in US warehouse). Every style above needs a row. Start from the <a href="/setup/order-sheet.xlsx">sample order sheet (.xlsx)</a>. The order lines are replaced and the bid packages are rewritten.</p>
+<form method="post" action="/setup/order" enctype="multipart/form-data">
+<label>Order sheet <input type="file" name="sheet" accept=".xlsx" required></label>
+<button type="submit">Replace order</button>
+</form>
+{% endblock %}

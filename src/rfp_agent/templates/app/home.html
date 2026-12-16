@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block body %}
+<h1>{{ event.rfp_id }} · {{ event.title }}</h1>
+<p class="meta">Issued {{ event.issued }} · replies due {{ event.reply_deadline }} · decision {{ event.decision_date }} · {{ event.factories|length }} factories · quotes {% if reads %}read by Claude from {{ reads }}{% else %}from the answer keys{% endif %}. All figures USD.</p>
+<div class="strip" role="status">
+  <span><b>{{ quote_count }}</b>Quotes in</span>
+  <span><b>{{ open_questions }}</b>Open clarification questions</span>
+  <span><b>{{ awarded }} / {{ styles|length }}</b>Styles awarded</span>
+  <span><b>{{ spent|money }}</b>API spend of {{ cap|money }} cap</span>
+</div>
+<table>
+<thead><tr><th>Style</th><th>Construction</th><th class="n">Pairs</th><th>Delivery</th><th class="n">Best landed / pair</th><th>Recommended</th><th>Runner-up (difference / pair)</th><th>Status</th><th>Risks</th></tr></thead>
+<tbody>
+{% for s in styles %}
+<tr>
+  <td><a href="/style/{{ s.rec.style_id }}">{{ s.rec.style_id }}</a> {{ s.pack.name }}</td>
+  <td>{{ s.pack.construction }}</td>
+  <td class="n">{{ "{:,}".format(s.rec.quantity) }}</td>
+  <td>{{ s.rec.due }}</td>
+  <td class="n win">{{ s.win.landed|money if s.win else "—" }}</td>
+  <td>{% if s.win %}{{ s.win.factory_id }} · {{ s.win.name }}{% else %}<span class="muted">none eligible</span>{% endif %}</td>
+  <td>{% if s.runner %}{{ s.runner.factory_id }} ({{ s.runner.numbers.vs_winner_per_pair|signed }}){% else %}<span class="muted">none</span>{% endif %}</td>
+  <td><span class="pill {{ 'pos' if 'awarded' in s.status else 'crit' if s.questions else 'neu' }}">{{ s.status }}{% if s.questions and "awarded" not in s.status %} ({{ s.questions }}){% endif %}</span></td>
+  <td>
+    {% for f in s.risks %}<span class="mk" title="{{ f.detail }}">{{ f.code.value }}</span>{% endfor %}
+    {% if s.moq_blocked %}<span class="mk" title="MOQ above the order quantity: {{ s.moq_blocked|join(', ') }} blocked">moq_above_order: {{ s.moq_blocked|join(", ") }}</span>{% endif %}
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<form method="post" action="/quotes/upload" enctype="multipart/form-data">
+<fieldset><legend>Add factory replies</legend>
+<div class="row">
+  <div><label for="ub">Reply files (pdf, xlsx, txt, eml); pick several at once</label><input id="ub" type="file" name="reply" accept=".pdf,.xlsx,.txt,.eml" multiple required></div>
+  <div><button type="submit" class="secondary">Upload and match</button></div>
+</div>
+<p class="note">Next you match each file to a factory and style (guessed from the file name) and see the cost. Nothing is read until you confirm.</p>
+</fieldset>
+</form>
+<p class="note">Open a style for its bid grid, scenarios and award. Hover a risk for its detail. Model calls happen only after a confirm click on an upload; nothing on these pages sends anything, and a person records every award.</p>
+{% endblock %}

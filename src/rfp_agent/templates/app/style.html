@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}{{ sid }} {{ pack.name }}{% endblock %}
+{% macro money3(key, x, which) -%}
+{%- set n = x.v if which == "v" else x.a -%}
+{%- set paren = x.muted and key in ("fob", "landed", "total") -%}
+{%- if n is none -%}{{ "withheld" if key in ("landed", "total") else "—" }}
+{%- else -%}{{ "(" if paren }}{{ n|money }}{{ ")" if paren }}{%- endif -%}
+{%- endmacro %}
+{% macro inputs(view) -%}
+{%- set f = view.get("form") -%}
+{%- if f -%}{% for k, x in f.items() if k not in ("kind", "style") and not k.startswith(("lane_", "freight_")) and x %}{{ k|replace("_", " ") }} {{ x }}{{ "%" if k in ("pct", "share_a") }}{{ ", " if not loop.last }}{% endfor %}
+{%- else -%}{% for k, x in view.inputs.items() if k != "style_id" %}{{ k|replace("_", " ") }} {{ x }}{{ ", " if not loop.last }}{% endfor %}{%- endif -%}
+{%- endmacro %}
+{% macro scen(kind) -%}
+<input type="hidden" name="kind" value="{{ kind }}">
+<div><button type="submit" name="action" value="run">Run</button></div>
+{%- endmacro %}
+{% block body %}
+{% set mine = v.get("kind") %}
+<h1>{{ sid }} · {{ pack.name }}</h1>
+<p class="meta">{{ pack.construction }} · HTS {{ pack.hts_number }} · {{ "{:,}".format(order.quantity_pairs) }} pairs · delivery {{ order.delivery_date }} · {{ cols|length }} quotes. All figures USD per pair from the engine.</p>
+{% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+
+{% if run %}{% set view = run.view %}
+<div class="ok" role="status">
+  <b>Scenario: {{ view.kind|replace("_", " ") }}</b> ({{ inputs(view) }}). Each cell shows the baseline; where the scenario changes it, → the new value and the difference. {{ view.assumptions|join("; ") }}. <a href="/style/{{ sid }}">Back to baseline</a>
+  {% if run.rec_after %}
+  <div><b>Recommendation:</b> {{ rec.winner or "none" }} → {{ run.rec_after.winner or "none" }}{% if rec.winner != run.rec_after.winner %} <b class="up">(changes)</b>{% else %} (no change){% endif %}</div>
+  {% set others = view.winners|rejectattr("style", "equalto", sid)|list %}
+  {% for w in others if w.before != w.after %}{% if loop.first %}<div>Other styles that change: {% endif %}{{ w.style }} {{ w.before or "none" }} → {{ w.after or "none" }}{{ ", " if not loop.last }}{% if loop.last %}</div>{% endif %}{% endfor %}
+  {% elif view.split %}
+  <div><b>Split:</b> {% for f, n in view.split.shares.items() %}{{ f }} {{ "{:,}".format(n) }} pairs{{ ", " if not loop.last }}{% endfor %} · blended {{ view.split.per_pair|money }}/pair, {{ view.split.per_style|money }} for the order · {{ "feasible" if view.split.feasible else "not feasible: a share is above capacity or below MOQ" }} · {% for f, d in view.split.vs_all.items() %}vs all to {{ f }}: {{ d|signed if d is not none else "—" }}{{ ", " if not loop.last }}{% endfor %}</div>
+  {% else %}
+  <div>The award scoring uses the RFP quantity and dates, so it is not rerun for this scenario.</div>
+  {% endif %}
+  {% for a in view.get("air", []) %}<div>{{ a.factory }} needs air to make the date: {{ a.air_cost_per_style|money }} extra for the style ({{ a.air_cost_per_pair_over_order|money }}/pair over the order).</div>{% endfor %}
+</div>
+{% endif %}
+
+<h2 id="grid">Bid grid</h2>
+<div style="overflow-x:auto">
+<table class="grid">
+<caption class="sr">{{ sid }} bid grid: cost lines by factory, USD per pair</caption>
+<thead>
+<tr><th scope="col">Cost line</th>
+{% for c in cols %}<th scope="col" class="fac{{ ' out' if c.blocked }}"><a href="/quotes/{{ c.q.quote_id }}">{{ c.fid }}</a> <span class="muted">{{ c.name }}</span><br>
+  {% if c.blocked %}<span class="flag">blocked: {{ c.blocked|join(", ") }}</span>{% else %}rank {{ c.rank }} · score {{ c.score }}{% endif %}</th>{% endfor %}
+</tr>
+</thead>
+<tbody>
+{% for r in grid %}
+<tr class="{{ 'sub' if r.sub }}{{ ' tot' if r.key == 'landed' }}"{% if r.sub %} hidden data-sub{% endif %}>
+  <th scope="row" class="lbl" style="font-weight:{{ 600 if r.key in ('fob','landed','total') else 400 }};background:none">
+    {% if r.key == "fob" %}<button type="button" class="link" id="fobtoggle" aria-expanded="false" aria-controls="grid" onclick="const o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);this.textContent=(o?'▸ ':'▾ ')+'Factory price (FOB)';document.querySelectorAll('tr[data-sub]').forEach(t=>t.hidden=o)">▸ Factory price (FOB)</button>
+    {% elif r.key == "duty" %}Duty <span class="muted">(HTS {{ cols[0].l.hts8 if cols else "" }}{% if cols and cols[0].l.rate_text %}, {{ cols[0].l.rate_text }}{% endif %})</span>
+    {% else %}{{ r.label }}{% endif %}
+  </th>
+  {% for x in r.cells %}{% set c = cols[loop.index0] %}
+  <td class="n{{ ' out' if x.out }}{{ ' best' if x.best }}"{% if r.key == "duty" and c.l.rate_text %} title="HTS {{ c.l.hts8 }} {{ c.l.rate_text }}"{% endif %}>
+    {% if x.nq %}<span class="nq">not quoted</span>{% else %}{{ money3(r.key, x, "v") }}{% endif %}
+    {% if x.ran and (x.d or r.key in ("landed", "total") or (x.a is none) != (x.v is none)) %}<div class="scn">→ {{ money3(r.key, x, "a") }}{% if x.d %} <span class="{{ 'up' if x.d > 0 else 'down' }}">{{ x.d|signed }}</span>{% endif %}</div>{% endif %}
+  </td>
+  {% endfor %}
+</tr>
+{% if r.key == "fob" %}
+<tr class="sub" hidden data-sub><th scope="row" class="lbl" style="font-weight:400;background:none">C-1 lines not quoted</th>
+  {% for c in cols %}<td class="n{{ ' out' if c.blocked }}">{% if c.c.fob.missing_lines %}<span class="nq">{{ c.c.fob.missing_lines|join(", ") }}</span>{% else %}<span class="muted">none</span>{% endif %}</td>{% endfor %}</tr>
+{% endif %}
+{% endfor %}
+<tr><th scope="row" class="lbl" style="font-weight:400;background:none">Lane · arrives</th>
+  {% for c in cols %}<td class="n{{ ' out' if c.blocked }}">{{ c.l.mode or "—" }} · {{ c.l.arrival or "—" }}</td>{% endfor %}</tr>
+{% if run %}<tr><th scope="row" class="lbl" style="font-weight:400;background:none">Scenario status</th>
+  {% for c in cols %}<td class="n{{ ' out' if c.blocked }}">{% if c.after_o %}{{ c.after_o.status|replace("_", " ") }}{% for n in c.after_o.notes %}<div class="note">{{ n }}</div>{% endfor %}{% else %}<span class="muted">not in scenario</span>{% endif %}</td>{% endfor %}</tr>{% endif %}
+<tr><th scope="row" class="lbl" style="font-weight:400;background:none">Flags</th>
+  {% for c in cols %}<td class="n{{ ' out' if c.blocked }}">{% for f in c.flags %}<span class="mk" title="{{ f.detail }}" tabindex="0">{{ f.code }}</span>{% else %}<span class="muted">none</span>{% endfor %}</td>{% endfor %}</tr>
+</tbody>
+</table>
+</div>
+<p class="note">Green: cheapest in the row among unblocked factories{{ " (scenario values)" if run }}. Grey columns: blocked, with the reason. Parentheses: incomplete quote, shown but never ranked. "Not quoted" is a gap, never zero. Expand the FOB row for its 12 cost groups. Tariffs and fees are on FOB; freight and insurance are outside the duty base.</p>
+<details><summary>Flag details</summary>
+<table><thead><tr><th>Factory</th><th>Flag</th><th>Detail</th></tr></thead><tbody>
+{% for c in cols %}{% for f in c.flags %}<tr><td>{{ c.fid }}</td><td class="flag">{{ f.code }}</td><td>{{ f.detail }}</td></tr>{% endfor %}{% endfor %}
+</tbody></table></details>
+
+<div class="cols">
+<div>
+<h2 id="scenarios">Scenarios</h2>
+<p class="meta">Run one on the current quotes; the grid above redraws as baseline → scenario. Nothing in config/ changes.</p>
+<form method="post" action="/style/{{ sid }}#grid"><fieldset><legend>Tariff change by country</legend><div class="row">
+  <div><label for="t_country">Country</label><select id="t_country" name="country">{% for c in countries %}<option{% if v.get("country") == c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div><label for="t_points">Change (points)</label><input id="t_points" name="points" class="sm" value="{{ v.get('points', '15') if mine == 'tariff_change' else '15' }}"></div>
+  {{ scen("tariff_change") }}</div></fieldset></form>
+<form method="post" action="/style/{{ sid }}#grid"><fieldset><legend>FX move</legend><div class="row">
+  <div><label for="x_cur">Currency</label><select id="x_cur" name="currency">{% for c in currencies %}<option{% if v.get("currency") == c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div><label for="x_pct">Worth in USD (%)</label><input id="x_pct" name="pct" class="sm" value="{{ v.get('pct', '10') if mine == 'fx_move' else '10' }}"></div>
+  {{ scen("fx_move") }}</div></fieldset></form>
+<form method="post" action="/style/{{ sid }}#grid"><fieldset><legend>Quantity change</legend><div class="row">
+  <div><label for="v_qty">New quantity (pairs, now {{ "{:,}".format(order.quantity_pairs) }})</label><input id="v_qty" name="quantity" class="num" value="{{ v.get('quantity', '') if mine == 'volume_change' else '' }}"></div>
+  {{ scen("volume_change") }}</div></fieldset></form>
+<form method="post" action="/style/{{ sid }}#grid"><fieldset><legend>Split with a second factory</legend><div class="row">
+  <div><label for="s_a">Factory A</label><select id="s_a" name="a">{% for c in cols %}<option{% if v.get("a") == c.fid or (not v.get("a") and loop.first) %} selected{% endif %}>{{ c.fid }}</option>{% endfor %}</select></div>
+  <div><label for="s_share">A's share (%)</label><input id="s_share" name="share_a" class="sm" value="{{ v.get('share_a', '50') if mine == 'split_award' else '50' }}"></div>
+  <div><label for="s_b">Factory B</label><select id="s_b" name="b">{% for c in cols %}<option{% if v.get("b") == c.fid or (not v.get("b") and loop.index == 2) %} selected{% endif %}>{{ c.fid }}</option>{% endfor %}</select></div>
+  {{ scen("split_award") }}</div></fieldset></form>
+<form method="post" action="/style/{{ sid }}#grid"><fieldset><legend>Pull delivery forward</legend><div class="row">
+  <div><label for="p_date">New delivery date (now {{ order.delivery_date }})</label><input type="date" id="p_date" name="new_date" value="{{ v.get('new_date', '') if mine == 'pull_forward' else '' }}" required></div>
+  {{ scen("pull_forward") }}</div></fieldset></form>
+<form method="post" action="/style/{{ sid }}#grid"><fieldset><legend>Freight lane</legend>
+<table><thead><tr><th>Factory</th><th>Lane</th><th class="n">USD / pair</th></tr></thead><tbody>
+{% for c in cols %}{% set cur = base_cfg.lane_for(c.fid) %}{% if cur %}
+<tr><td>{{ c.fid }}</td>
+  <td><select name="lane_{{ c.fid }}" aria-label="{{ c.fid }} freight lane">{% for ln in base_cfg.lane if ln.factory == c.fid %}<option value="{{ ln.mode }}"{% if (v.get('lane_' ~ c.fid) or cur.mode) == ln.mode %} selected{% endif %}>{{ ln.mode }} ({{ ln.freight_usd_per_pair }}, {{ ln.transit_days }} d)</option>{% endfor %}</select></td>
+  <td class="n"><input name="freight_{{ c.fid }}" class="sm" aria-label="{{ c.fid }} freight per pair" value="{{ v.get('freight_' ~ c.fid, '') }}" placeholder="lane"></td></tr>
+{% endif %}{% endfor %}
+</tbody></table>
+<div class="row">{{ scen("freight_lane") }}</div></fieldset></form>
+
+{% if run %}
+<form method="post" action="/style/{{ sid }}" class="row">
+  {% for k, x in run.view.form.items() %}<input type="hidden" name="{{ k }}" value="{{ x }}">{% endfor %}
+  <div><label for="save_name">Save this scenario as</label><input id="save_name" name="name" size="28" placeholder="e.g. India +15"></div>
+  <div><button type="submit" name="action" value="save" class="secondary">Save scenario</button></div>
+</form>
+{% endif %}
+
+<h3>Saved scenarios for {{ sid }}</h3>
+{% if just_saved %}<div class="ok" role="status">Saved.</div>{% endif %}
+{% if saved %}
+<form method="post" action="/style/{{ sid }}#scenarios" id="delform"><input type="hidden" name="action" value="delete"></form>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Name</th>{% for c in cols %}<th class="n">{{ c.fid }}</th>{% endfor %}<th>Recommended</th><th></th></tr></thead>
+<tbody>
+{% for s in saved %}
+<tr>
+  <td>{{ s.name }}<div class="note">{{ s.kind|replace("_", " ") }}: {{ inputs(s) }}</div></td>
+  {% for c in cols %}{% set r = (s.rows|selectattr("style", "equalto", sid)|selectattr("factory", "equalto", c.fid)|list or [none])[0] %}
+  <td class="n">{% if r and r.after_pp is not none %}{{ r.after_pp|money }}{% if r.changed and r.before_pp is not none %}<div class="note">was {{ r.before_pp|money }}</div>{% endif %}{% else %}—{% endif %}</td>{% endfor %}
+  {% set w = (s.winners|selectattr("style", "equalto", sid)|list or [none])[0] %}
+  <td>{% if w %}{{ w.before or "none" }} → {{ w.after or "none" }}{% else %}<span class="muted">not rerun</span>{% endif %}</td>
+  <td style="white-space:nowrap">
+    {% if s.get("form") %}<form method="post" action="/style/{{ sid }}#grid" style="display:inline">{% for k, x in s.form.items() %}<input type="hidden" name="{{ k }}" value="{{ x }}">{% endfor %}<button type="submit" name="action" value="run" class="secondary">Show</button></form>{% endif %}
+    <label><input type="checkbox" name="delete" value="{{ s.id }}" form="delform"> <span class="sr">Delete {{ s.name }}</span>delete</label>
+  </td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+<button type="submit" form="delform" class="secondary">Delete ticked</button>
+{% else %}<p class="muted">None yet. Run a scenario, then save it.</p>{% endif %}
+</div>
+
+<div>
+<h2 id="award">Recommendation and award</h2>
+{% if just %}<div class="ok" role="status">Recorded {{ just }}. Nothing was sent.</div>{% endif %}
+<p><b>Recommended: {{ rec.ranked[0].factory_id ~ " · " ~ rec.ranked[0].name ~ ", score " ~ rec.ranked[0].score if rec.winner else "none eligible" }}</b>{% if rec.ranked|length > 1 %} · runner-up {{ rec.ranked[1].factory_id }} ({{ rec.ranked[1].numbers.vs_winner_per_pair|signed }}/pair, score {{ rec.ranked[1].score }}){% endif %}</p>
+<ul>{% for x in rec.reasons %}<li>{{ x }}</li>{% endfor %}</ul>
+<form method="post" action="/style/{{ sid }}#award">
+<fieldset><legend>Record the award for {{ sid }}</legend>
+<input type="hidden" name="action" value="award">
+{% set aw = v.get("action") == "award" %}
+{% if award_error %}<div class="err" role="alert">{{ award_error }}</div>{% endif %}
+<div class="row">
+  <div><label for="a_factory">Factory</label>
+  <select id="a_factory" name="factory">
+    {% for s in rec.ranked %}<option value="{{ s.factory_id }}"{% if (aw and v.get("factory") == s.factory_id) or (not aw and loop.first) %} selected{% endif %}>{{ s.factory_id }}{{ " (recommended)" if loop.first }}</option>{% endfor %}
+    {% for s in rec.blocked %}<option value="{{ s.factory_id }}"{% if aw and v.get("factory") == s.factory_id %} selected{% endif %}>{{ s.factory_id }} (blocked)</option>{% endfor %}
+  </select></div>
+  <div><label for="a_name">Approver's full name</label><input id="a_name" name="approver" size="24" value="{{ v.get('approver', '') if aw else '' }}" autocomplete="name"></div>
+</div>
+<div class="row"><div style="flex:1"><label for="a_reason">Reason (required if not the recommended factory)</label><textarea id="a_reason" name="reason" rows="2" style="width:100%">{{ v.get('reason', '') if aw else '' }}</textarea></div></div>
+<button type="submit">Record award</button>
+<p class="note">Appends one line to {{ path }}. Sends nothing.</p>
+</fieldset>
+</form>
+{% if awards %}
+<table><thead><tr><th>Award</th><th>Factory</th><th>Approver</th><th>Decided (UTC)</th><th>Override reason</th><th class="n">Landed / pair</th></tr></thead><tbody>
+{% for a in awards|reverse %}<tr><td>{{ a.award_id }}</td><td>{{ a.factory_id }}{{ " (override)" if a.is_override }}</td><td>{{ a.approver }}</td><td>{{ a.decided_at }}</td><td>{{ a.override_reason or "" }}</td><td class="n">{{ a.landed_per_pair|money }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">No award recorded for {{ sid }}.</p>{% endif %}
+</div>
+</div>
+
+<h2 id="factories">Factories</h2>
+<table>
+<thead><tr><th>Factory</th><th>Quote</th><th>Read by</th><th>Clarification questions for {{ sid }}</th></tr></thead>
+<tbody>
+{% for c in cols %}
+<tr>
+  <td>{{ c.fid }} · {{ c.name }}</td>
+  <td style="white-space:nowrap"><a href="/quotes/{{ c.q.quote_id }}">Source and read</a> · <a href="/quotes/{{ c.q.quote_id }}/edit">Correct quote</a></td>
+  <td class="muted">{{ source.get(c.q.quote_id, "") }}</td>
+  <td>{% for g in questions.get(c.fid, []) %}<div>{{ g.text }}{{ " (template)" if not g.drafted }}</div>{% else %}<span class="muted">none</span>{% endfor %}</td>
+</tr>
+{% endfor %}
+{% for f in unquoted %}
+<tr class="muted"><td>{{ f.factory_id }} · {{ f.name }}</td><td><a href="/quotes/new?factory={{ f.factory_id }}&amp;style={{ sid }}">Enter a quote by hand</a></td><td>no reply</td><td></td></tr>
+{% endfor %}
+</tbody>
+</table>
+<p class="note">Edit or export the questions on <a href="/clarifications">Clarifications</a>. Nothing is sent from here.</p>
+<form method="post" action="/quotes/upload" enctype="multipart/form-data">
+<fieldset><legend>Upload a reply for Claude to read</legend>
+<input type="hidden" name="style" value="{{ sid }}">
+<div class="row">
+  <div><label for="uf">Factory</label><select id="uf" name="factory">{% for f in event.factories %}<option value="{{ f.factory_id }}">{{ f.factory_id }}</option>{% endfor %}</select></div>
+  <div><label for="ur">Reply file (pdf, xlsx, txt, eml)</label><input id="ur" type="file" name="reply" accept=".pdf,.xlsx,.txt,.eml" required></div>
+  <div><button type="submit" class="secondary">Upload and see the cost</button></div>
+</div>
+<p class="note">Nothing is read until you confirm the estimated cost on the next page.</p>
+</fieldset>
+</form>
+{% endblock %}

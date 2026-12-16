@@ -1,0 +1,54 @@
+From: Pearl Delta Shoe Manufacturing Ltd. (fictional) <quote@pearldelta.example>
+Subject: Quotation Q-CN_S01
+
+Dear Sir/Madam,
+
+Please find below our offer Q-CN_S01 for style S01.
+
+Prices in USD, per pair
+
+UPPER
+  Upper A: 1.555 sqft +7% @ 3.22 = 5.36
+  Lining mat.: 1.476 sqft +6% @ 0.88 = 1.38
+  Sock liner: 1 pair +2% @ 0.92 = 0.94
+  Reinforcement: 0.584 sqft +4% @ 0.40 = 0.24
+  Heel counter: 1 pair +2% @ 0.31 = 0.32
+  Thread: 18.144 metre +0% @ 0.01 = 0.18
+  Tapes: 1.249 metre +0% @ 0.05 = 0.06
+  Adornments / trims: 2 piece +0% @ 0.37 = 0.74
+  Subtotal                                                                    9.22
+BOTTOM
+  Outsole: 1 pair +1% @ 2.00 = 2.02
+  Insole board: 0.433 sqft +9% @ 0.64 = 0.30
+  Heel: 1 pair +1% @ 0.26 = 0.26
+  Top-piece: 1 pair +1% @ 0.10 = 0.10
+  Glue+primer: 26 gram +0% @ 0.01 = 0.26
+  Subtotal                                                                    2.95
+PACKING
+  Inner box: 1 piece +0% @ 0.59 = 0.59
+  Tissue / stuffing: 2 piece +0% @ 0.03 = 0.06
+  Label/hangtag: 1 set +0% @ 0.13 = 0.13
+  Poly bags: 1 piece +0% @ 0.04 = 0.04
+  Outer carton/pr: 0.083 piece +0% @ 1.50 = 0.12
+  Subtotal                                                                    0.94
+LABOUR
+  Cutting                               6.7 min @   0.0800         0.54
+  Sewing                               17.9 min @   0.0800         1.43
+  Lasting+cementing                    14.9 min @   0.0800         1.19
+  Finishing+packing                     7.2 min @   0.0800         0.58
+  Subtotal                                                                    3.74
+OTHER
+  Factory overhead                 10.5% on materials + labour                            1.67
+  Factory profit                   6.5% on total cost incl. overhead                      1.20
+  Mold / tooling amortization      no tooling (existing molds)                            0.00
+  Testing                          per test plan                                          0.12
+  Commissions (if any)             none                                                   0.00
+TOTAL FOB                                                                                19.83
+
+
+Regarding terms, Currency: USD (Quoted in USD; RMB moves absorbed for the validity period); Quantity: 2,400 prs; Size run: US women 5:200, 6:400, 7:600, 8:600, 9:400, 10:200; Valid until: 2027-04-30; Payment: 30% deposit, 70% against copy B/L; Incoterm: FOB Yantian (Shenzhen); Tooling amortized over: 4,000 prs; Mold ownership: Molds become the buyer's property once amortized (stated in this quote); MOQ: 1,200 prs; Lead time: 70 days.
+
+Pls revert at the earliest. Samples can be sent on confirmation.
+
+Best regards,
+Pearl Delta Shoe Manufacturing Ltd. (fictional)

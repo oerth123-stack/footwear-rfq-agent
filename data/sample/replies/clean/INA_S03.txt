@@ -1,0 +1,65 @@
+From: Saffron Welt Exports Pvt. Ltd. (fictional) <exports@saffronwelt.example>
+Subject: Quotation Q-INA_S03
+
+Dear Sir/Madam,
+
+Please find below our offer Q-INA_S03 for style S03.
+
+Saffron Welt Exports Pvt. Ltd. (fictional)
+Quotation Q-INA_S03 — Style S03
+Prices in INR, per dozen
+
+UPPER
+  Upper leather                      32.508 sqft     10%       196.12     7,013.02
+  Upper leather (2)                   5.772 sqft     11%       217.93     1,396.26
+  Lining                             27.564 sqft      6%        59.86     1,748.98
+  Socks                                  12 pair      2%        88.90     1,088.14
+  Doubler                             11.94 sqft      5%        31.93       400.31
+  Toe puff                               12 pair      1%        12.40       150.29
+  Stiffener                              12 pair      3%        27.62       341.38
+  Thread                             495.36 metre     0%         0.79       391.33
+  Tapes                              18.108 metre     0%         4.44        80.40
+  Eyelets / fittings                    168 piece     1%         1.62       274.88
+  Laces                                  12 pair      2%        13.77       168.54
+  Adornments / trims                     12 piece     0%        18.06       216.72
+  Subtotal                                                               13,270.25
+BOTTOM
+  Outsole                                12 pair      2%       282.46     3,457.31
+  Insole board                        7.464 sqft      8%        56.20       453.03
+  Solution & primer                     432 gram      0%         0.87       375.84
+  Subtotal                                                                4,286.19
+PACKING
+  Inner box                              12 piece     0%        60.04       720.48
+  Tissue / stuffing                      24 piece     0%         2.33        55.92
+  Labels & tags                          12 set       0%         9.16       109.92
+  Poly bags                              12 piece     0%         3.27        39.24
+  Outer carton                        0.996 piece     0%       119.88       119.40
+  Subtotal                                                                1,044.96
+LABOUR
+  Cutting                             128.4 min @   2.1000       269.64
+  Closing                             358.8 min @   2.1000       753.48
+  Making                                246 min @   2.1000       516.60
+  Finishing / packing                 117.6 min @   2.1000       246.96
+  Subtotal                                                                1,786.68
+OTHER
+  Factory overhead                 9.5% on materials + labour                         1,837.60
+  Factory profit                   9.5% on total cost incl. overhead                  2,111.44
+  Mold / tooling amortization      5,30,700 / 4,000 prs                               1,592.10
+  Testing                          per test plan                                        100.80
+  Commissions (if any)             Rangoli Trade Links (fictional agent), 3% on FOB before commission       780.90
+TOTAL FOB                                                                            26,810.91
+
+TERMS
+  Currency: INR (USD 1 = INR 84.00, held for the validity period)
+  Quantity: 3,000 prs
+  Size run: US men 7:300, 8:500, 9:700, 10:700, 11:500, 12:300
+  Valid until: 2027-04-30
+  Payment: LC at sight
+  Incoterm: FOB Nhava Sheva
+  Tooling amortized over: 4,000 prs
+  Mold ownership: Molds become the buyer's property once amortized (stated in this quote)
+  MOQ: 600 prs
+  Lead time: 180 days
+
+Best regards,
+Saffron Welt Exports Pvt. Ltd. (fictional)

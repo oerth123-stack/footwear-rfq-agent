@@ -1,0 +1,43 @@
+{
+  "bottom": "vulcanized rubber, foxing",
+  "colorways": [
+    "red",
+    "navy",
+    "white"
+  ],
+  "components": [
+    "eyelets",
+    "round laces"
+  ],
+  "construction": "vulcanized",
+  "gender": "kids",
+  "heel_height_mm": 25,
+  "hts_number": "6404.11.89",
+  "lining": "cotton drill",
+  "name": "Kids' canvas vulcanized sneaker",
+  "not_applicable_lines": [
+    "Adornments / trims",
+    "Box toe",
+    "Filler",
+    "Heel",
+    "Midsole / wedge",
+    "Reinforcement / backers",
+    "Shank",
+    "Top-piece",
+    "Upper material 2"
+  ],
+  "notes": null,
+  "size_scale": "EU kids",
+  "sizes": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33"
+  ],
+  "style_id": "S05",
+  "target_fob_usd": null,
+  "upper": "cotton canvas",
+  "upper_thickness": "10 oz cotton canvas"
+}

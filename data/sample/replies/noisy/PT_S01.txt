@@ -1,0 +1,54 @@
+From: Atlântico Calçado Fino, Lda. (fictional) <comercial@atlantico-calcado.example>
+Subject: Quotation Q-PT_S01
+
+Caros senhores,
+
+Junto enviamos a nossa cotação Q-PT_S01 para o modelo S01.
+
+Preços em EUR, por par
+
+CORTE / GÁSPEA
+  Pele principal: 1,557 sqft +9% @ 2,96 = 5,02
+  Forro: 1,562 sqft +5% @ 0,78 = 1,28
+  Palmilha de acabamento: 1 pair +2% @ 0,85 = 0,87
+  Reforços: 0,589 sqft +5% @ 0,41 = 0,25
+  Contraforte: 1 pair +2% @ 0,27 = 0,28
+  Linha: 18,468 metre +0% @ 0,01 = 0,18
+  Fitas: 1,253 metre +0% @ 0,05 = 0,06
+  Enfeites: 2 piece +0% @ 0,33 = 0,66
+  Subtotal                                                                    8,61
+FUNDO
+  Sola: 1 pair +1% @ 1,51 = 1,53
+  Palmilha de montagem: 0,433 sqft +9% @ 0,58 = 0,27
+  Salto: 1 pair +0% @ 0,21 = 0,21
+  Capa: 1 pair +0% @ 0,09 = 0,09
+  Colas / primários: 26 gram +0% @ 0,01 = 0,26
+  Subtotal                                                                    2,36
+EMBALAGEM
+  Caixa: 1 piece +0% @ 0,52 = 0,52
+  Papel de seda: 2 piece +0% @ 0,03 = 0,06
+  Etiquetas: 1 set +0% @ 0,12 = 0,12
+  Sacos: 1 piece +0% @ 0,04 = 0,04
+  Caixa de cartão (por par): 0,083 piece +0% @ 1,29 = 0,11
+  Subtotal                                                                    0,85
+MÃO DE OBRA
+  Corte                                 6,1 min @   0,2100         1,28
+  Costura                              14,9 min @   0,2100         3,13
+  Montagem                             13,2 min @   0,2100         2,77
+  Acabamento / embalagem                6,8 min @   0,2100         1,43
+  Subtotal                                                                    8,61
+OUTROS
+  Custos gerais                    15,5% sobre materiais + mão de obra                    3,03
+  Margem                           7% sobre custo total c/ gerais                         1,64
+  Moldes                           sem moldes                                             0,00
+  Testes                           por plano de testes                                    0,14
+  Comissões                        nenhuma                                                0,00
+TOTAL FOB                                                                                25,24
+
+
+Regarding terms, Moeda: EUR (EUR prices; EUR 1 = USD 1,087 indicativo); Quantidade: 2.400 prs; Grelha de tamanhos: US women 5:200, 6:400, 7:600, 8:600, 9:400, 10:200; Validade: 2027-04-30; Pagamento: Net 30 from B/L date; Incoterm: FOB Leixões; Amortização de moldes: 8.000 prs; Propriedade dos moldes: Molds become the buyer's property once amortized (stated in this quote); MOQ: 300 prs; Prazo: 60 days.
+
+Pls revert at the earliest. Samples can be sent on confirmation.
+
+Com os melhores cumprimentos,
+Atlântico Calçado Fino, Lda. (fictional)

@@ -1,0 +1,33 @@
+{
+  "bottom": "leather sole, cork filler",
+  "colorways": [
+    "dark brown"
+  ],
+  "components": [
+    "waxed laces"
+  ],
+  "construction": "Goodyear welt",
+  "gender": "men",
+  "heel_height_mm": 25,
+  "hts_number": "6403.59.30",
+  "lining": "calf lining",
+  "name": "Men's Goodyear-welt derby",
+  "not_applicable_lines": [
+    "Adornments / trims",
+    "Midsole / wedge",
+    "Upper material 2"
+  ],
+  "notes": null,
+  "size_scale": "US men",
+  "sizes": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "style_id": "S04",
+  "target_fob_usd": null,
+  "upper": "box calf",
+  "upper_thickness": "1.4-1.6 mm"
+}

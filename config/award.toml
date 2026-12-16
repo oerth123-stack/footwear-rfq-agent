@@ -1,0 +1,24 @@
+# Award scoring (chunk 6). Every value is an assumption to CONFIRM with owner.
+# Plain terms: 1% of landed cost = 5 points = 7.5 buffer days = two quote faults; an order exactly at MOQ costs 10 points.
+
+[weights]   # must sum to 100  # CONFIRM with owner
+landed_cost = 50
+delivery_fit = 20
+moq_fit = 10
+capacity_headroom = 10
+quote_completeness = 10
+
+[scales]    # CONFIRM with owner
+cost_points_per_pct = 10   # cost score loses 10 per 1% above the lowest eligible landed
+full_buffer_days = 30      # arriving >= 30 days before the delivery date = full score
+moq_full_multiple = 2      # order >= 2x MOQ = full score; order == MOQ = 0
+fault_points = 25          # per distinct quote-fault code
+
+[blocking]  # these exclude a factory from the ranking (listed with reasons)  # CONFIRM with owner
+codes = ["validity_expired", "moq_above_order", "lead_time_misses_delivery"]
+
+[flags]     # warnings only  # CONFIRM with owner
+capacity_use_warn = 0.50   # one style uses >= 50% of a month's capacity
+concentration_warn = 0.80  # all pairs won >= 80% of a month's capacity
+style_share_warn = 0.50    # a factory wins more than half the styles
+close_call_points = 2

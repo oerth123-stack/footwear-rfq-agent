@@ -1,0 +1,56 @@
+From: Saffron Welt Exports Pvt. Ltd. (fictional) <exports@saffronwelt.example>
+Subject: Quotation Q-INA_S06
+
+Dear Sir/Madam,
+
+Please find below our offer Q-INA_S06 for style S06.
+
+Saffron Welt Exports Pvt. Ltd. (fictional)
+Quotation Q-INA_S06 — Style S06
+Prices in INR, per dozen
+
+UPPER
+  Upper leather                       6.228 sqft      7%       109.87       732.17
+  Lining                              4.608 sqft      4%        47.04       225.43
+  Thread                               45.6 metre     0%         0.85        38.76
+  Adornments / trims                     12 piece     0%        19.57       234.84
+  Subtotal                                                                1,231.20
+BOTTOM
+  Outsole                                12 pair      1%       113.02     1,369.80
+  Midsole / wedge                        12 pair      0%        84.67     1,016.04
+  Solution & primer                     180 gram      0%         0.92       165.60
+  Subtotal                                                                2,551.44
+PACKING
+  Inner box                              12 piece     0%        30.14       361.68
+  Labels & tags                          12 set       0%         8.43       101.16
+  Poly bags                              12 piece     0%         3.06        36.72
+  Outer carton                        0.996 piece     0%       102.11       101.70
+  Subtotal                                                                  601.26
+LABOUR
+  Cutting                              43.2 min @   2.1000        90.72
+  Closing                                54 min @   2.1000       113.40
+  Making                               79.2 min @   2.1000       166.32
+  Finishing / packing                  55.2 min @   2.1000       115.92
+  Subtotal                                                                  486.36
+OTHER
+  Factory overhead                 10% on materials + labour                            426.90
+  Factory profit                   9.5% on total cost incl. overhead                    503.23
+  Mold / tooling amortization      3,45,400 / 8,000 prs                                 518.10
+  Testing                          per test plan                                        100.80
+  Commissions (if any)             Rangoli Trade Links (fictional agent), 3% on FOB before commission       192.58
+TOTAL FOB                                                                             6,611.87
+
+TERMS
+  Currency: INR (USD 1 = INR 84.00, held for the validity period)
+  Quantity: 3,600 prs
+  Size run: US women 6:600, 7:900, 8:900, 9:700, 10:500
+  Valid until: 2027-04-30
+  Payment: LC at sight
+  Incoterm: FOB Nhava Sheva
+  Tooling amortized over: 8,000 prs
+  Mold ownership: Molds become the buyer's property once amortized (stated in this quote)
+  MOQ: 600 prs
+  Lead time: 90 days
+
+Best regards,
+Saffron Welt Exports Pvt. Ltd. (fictional)

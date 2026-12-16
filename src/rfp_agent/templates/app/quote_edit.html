@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ "Correct " ~ qid if qid else "New quote" }}{% endblock %}
+{% macro i(name, cls="num", label="") -%}
+<input name="{{ name }}" id="{{ name }}" value="{{ v.get(name, '') }}" class="{{ cls }}"{% if label %} aria-label="{{ label }}"{% endif %}>
+{%- endmacro %}
+{% block body %}
+<h1>{% if qid %}Correct quote {{ qid }}{% else %}Enter a quote by hand{% endif %}</h1>
+<p class="meta">Fill in the blanks the way the factory quoted (its currency, per pair or per dozen). Leave a cell <b>blank</b> for not quoted, write <b>n/a</b> for not applicable; a real zero is 0. Waste and rates are percent. Saving stores the quote; the engine reprices it everywhere.</p>
+{% if error %}<div class="err" role="alert">Not saved: {{ error }}</div>{% endif %}
+<form method="post" action="{{ '/quotes/' ~ qid ~ '/edit' if qid else '/quotes/new' }}">
+<fieldset><legend>Quote</legend>
+<div class="row">
+{% if qid %}
+  <div><span>Factory / style</span><b>{{ q.factory_id }} / {{ q.style_id }}</b></div>
+{% else %}
+  <div><label for="factory">Factory</label><select id="factory" name="factory">{% for f in event.factories %}<option value="{{ f.factory_id }}"{% if f.factory_id == pick_factory %} selected{% endif %}>{{ f.factory_id }} · {{ f.name }}</option>{% endfor %}</select></div>
+  <div><label for="style">Style</label><select id="style" name="style">{% for t in event.tech_packs %}<option value="{{ t.style_id }}"{% if t.style_id == pick_style %} selected{% endif %}>{{ t.style_id }} · {{ t.name }}</option>{% endfor %}</select></div>
+{% endif %}
+  <div><label for="received">Received</label><input type="date" id="received" name="received" value="{{ v.received }}"></div>
+  <div><label for="per">Priced per</label><select id="per" name="per"><option value="1"{% if v.get("per","1") == "1" %} selected{% endif %}>pair</option><option value="12"{% if v.get("per") == "12" %} selected{% endif %}>dozen</option></select></div>
+  <div><label for="stated_fob">Factory's printed total</label>{{ i("stated_fob") }}</div>
+</div>
+</fieldset>
+
+<div class="cols">
+<div>
+{% for block, names in blocks %}
+<h2>{{ block|capitalize }}</h2>
+<table>
+<thead><tr><th>Line</th><th class="n">Consumption</th><th>Unit</th><th class="n">Waste %</th><th class="n">Unit price</th></tr></thead>
+<tbody>
+{% for name in names %}{% set p = block ~ "." ~ loop.index0 ~ "." %}
+<tr>
+  <td>{{ name }}</td>
+  <td class="n">{{ i(p ~ "consumption", label=name ~ " consumption") }}</td>
+  <td><select name="{{ p }}unit" aria-label="{{ name }} unit"><option value=""></option>{% for u in units %}<option{% if v.get(p ~ "unit") == u %} selected{% endif %}>{{ u }}</option>{% endfor %}</select></td>
+  <td class="n">{{ i(p ~ "waste", "sm", name ~ " waste percent") }}</td>
+  <td class="n">{{ i(p ~ "price", label=name ~ " unit price") }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endfor %}
+</div>
+<div>
+<h2>Labor</h2>
+<table>
+<thead><tr><th>Line</th><th class="n">Minutes</th><th class="n">Rate / minute</th></tr></thead>
+<tbody>
+{% for name in labor %}
+<tr><td>{{ name }}</td><td class="n">{{ i("labor." ~ loop.index0 ~ ".minutes", label=name ~ " minutes") }}</td><td class="n">{{ i("labor." ~ loop.index0 ~ ".rate", label=name ~ " rate per minute") }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h2>Overhead, profit, commissions</h2>
+<table>
+<thead><tr><th>Line</th><th class="n">Rate %</th><th class="n">Amount given</th><th>Taken on (e.g. upper, bottom, labor)</th><th>Party</th></tr></thead>
+<tbody>
+{% for key, name in rates %}
+<tr><td>{{ name }}</td><td class="n">{{ i(key ~ ".rate", "sm", name ~ " rate percent") }}</td><td class="n">{{ i(key ~ ".amount", label=name ~ " amount") }}</td><td>{{ i(key ~ ".base", "", name ~ " base") }}</td><td>{{ i(key ~ ".party", "sm", name ~ " party") }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h2>Mold and testing</h2>
+<table><tbody>
+<tr><td><label for="mold.cost">Mold / tooling cost (total)</label></td><td class="n">{{ i("mold.cost") }}</td><td><label for="mold.volume">Amortized over pairs</label></td><td class="n">{{ i("mold.volume") }}</td></tr>
+<tr><td><label for="testing.amount">Testing (per price unit)</label></td><td class="n">{{ i("testing.amount") }}</td><td><label for="testing.basis">Basis</label></td><td>{{ i("testing.basis", "") }}</td></tr>
+</tbody></table>
+<h2>Conditions</h2>
+<table><tbody>
+<tr><td><label for="currency">Currency</label></td><td><select id="currency" name="currency"><option value="">missing</option>{% for c in ["USD","EUR","INR","MXN"] %}<option{% if v.get("currency") == c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></td></tr>
+<tr><td><label for="exchange_basis">Exchange basis</label></td><td>{{ i("exchange_basis", "") }}</td></tr>
+<tr><td><label for="quantity">Quantity (pairs)</label></td><td>{{ i("quantity") }}</td></tr>
+<tr><td><label for="size_scale">Size scale</label></td><td>{{ i("size_scale", "") }}</td></tr>
+<tr><td><label for="size_run">Size run (size:pairs, …)</label></td><td>{{ i("size_run", "") }}</td></tr>
+<tr><td><label for="validity">Valid to</label></td><td><input type="date" id="validity" name="validity" value="{{ v.get('validity','') }}"></td></tr>
+<tr><td><label for="payment">Payment terms</label></td><td>{{ i("payment", "") }}</td></tr>
+<tr><td><label for="incoterm">Incoterm</label></td><td><select id="incoterm" name="incoterm"><option value="">missing</option>{% for t in ["FOB","FCA","EXW","CIF","DDP"] %}<option{% if v.get("incoterm") == t %} selected{% endif %}>{{ t }}</option>{% endfor %}</select> <label for="port">port</label> {{ i("port", "") }}</td></tr>
+<tr><td><label for="tooling">Tooling amortization volume</label></td><td>{{ i("tooling") }}</td></tr>
+<tr><td><label for="mold_ownership">Mold ownership</label></td><td>{{ i("mold_ownership", "") }}</td></tr>
+<tr><td><label for="moq">MOQ quoted (pairs)</label></td><td>{{ i("moq") }}</td></tr>
+<tr><td><label for="lead">Lead time quoted (days)</label></td><td>{{ i("lead") }}</td></tr>
+</tbody></table>
+</div>
+</div>
+<button type="submit">Save quote</button>
+</form>
+{% endblock %}

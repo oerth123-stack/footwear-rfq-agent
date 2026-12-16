@@ -1,0 +1,45 @@
+{
+  "bottom": "EVA footbed on rubber outsole",
+  "colorways": [
+    "sand",
+    "black"
+  ],
+  "components": [
+    "metal logo plate"
+  ],
+  "construction": "molded, strap stitched",
+  "gender": "women",
+  "heel_height_mm": 30,
+  "hts_number": "6402.99.31",
+  "lining": "microfibre",
+  "name": "Women's molded EVA slide",
+  "not_applicable_lines": [
+    "Box toe",
+    "Counter",
+    "Filler",
+    "Hardware (eyelets / buckles / zips)",
+    "Heel",
+    "Insole board",
+    "Laces",
+    "Reinforcement / backers",
+    "Shank",
+    "Sock lining / footbed",
+    "Tapes",
+    "Tissue / stuffing",
+    "Top-piece",
+    "Upper material 2"
+  ],
+  "notes": null,
+  "size_scale": "US women",
+  "sizes": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "style_id": "S06",
+  "target_fob_usd": null,
+  "upper": "microfibre strap",
+  "upper_thickness": "1.2 mm"
+}

@@ -1,0 +1,931 @@
+{
+  "documents": [
+    {
+      "format": "xlsx",
+      "path": "replies/clean/CN_S02.xlsx",
+      "sha256": "f8f5bc2755c91e4bd84dea03424b725c487e6945553c0f28c58208a3fe7f2d0c",
+      "variant": "clean"
+    },
+    {
+      "format": "txt",
+      "path": "replies/noisy/CN_S02.txt",
+      "sha256": "ddf89eb71d2eea39270da802206c142e1c01a5fecbdf0346b2efa4a777c5eb72",
+      "variant": "noisy"
+    }
+  ],
+  "expected": {
+    "fob": {
+      "final": true,
+      "missing_conditions": [],
+      "missing_lines": [],
+      "quoted": "34.62270146613",
+      "quoted_cents": "34.62",
+      "validated": "34.62270146613"
+    },
+    "incomplete": [],
+    "lines": {
+      "Adhesives / primers": {
+        "quoted": "0.4",
+        "state": "quoted",
+        "validated": "0.4"
+      },
+      "Adornments / trims": {
+        "quoted": "0",
+        "state": "not_applicable",
+        "validated": "0"
+      },
+      "Box toe": {
+        "quoted": "0.2222",
+        "state": "quoted",
+        "validated": "0.2222"
+      },
+      "Commissions (if any)": {
+        "quoted": "0",
+        "state": "quoted",
+        "validated": "0"
+      },
+      "Counter": {
+        "quoted": "0.3737",
+        "state": "quoted",
+        "validated": "0.3737"
+      },
+      "Cutting": {
+        "quoted": "0.728",
+        "state": "quoted",
+        "validated": "0.728"
+      },
+      "Factory overhead": {
+        "quoted": "2.926047159",
+        "state": "quoted",
+        "validated": "2.926047159"
+      },
+      "Factory profit": {
+        "quoted": "2.24900850713",
+        "state": "quoted",
+        "validated": "2.24900850713"
+      },
+      "Filler": {
+        "quoted": "0.065296",
+        "state": "quoted",
+        "validated": "0.065296"
+      },
+      "Finishing / packing": {
+        "quoted": "0.792",
+        "state": "quoted",
+        "validated": "0.792"
+      },
+      "Hardware (eyelets / buckles / zips)": {
+        "quoted": "0.61",
+        "state": "quoted",
+        "validated": "0.61"
+      },
+      "Heel": {
+        "quoted": "1.1312",
+        "state": "quoted",
+        "validated": "1.1312"
+      },
+      "Inner box": {
+        "quoted": "0.86",
+        "state": "quoted",
+        "validated": "0.86"
+      },
+      "Insole board": {
+        "quoted": "0.3589806",
+        "state": "quoted",
+        "validated": "0.3589806"
+      },
+      "Labels / hangtags / tickets": {
+        "quoted": "0.11",
+        "state": "quoted",
+        "validated": "0.11"
+      },
+      "Laces": {
+        "quoted": "0",
+        "state": "not_applicable",
+        "validated": "0"
+      },
+      "Lasting / assembly": {
+        "quoted": "1.744",
+        "state": "quoted",
+        "validated": "1.744"
+      },
+      "Lining": {
+        "quoted": "3.149685",
+        "state": "quoted",
+        "validated": "3.149685"
+      },
+      "Master carton (amortized / pair)": {
+        "quoted": "0.26553",
+        "state": "quoted",
+        "validated": "0.26553"
+      },
+      "Midsole / wedge": {
+        "quoted": "0",
+        "state": "not_applicable",
+        "validated": "0"
+      },
+      "Mold / tooling amortization": {
+        "quoted": "0.125",
+        "state": "quoted",
+        "validated": "0.125"
+      },
+      "Outsole": {
+        "quoted": "2.39",
+        "state": "quoted",
+        "validated": "2.39"
+      },
+      "Poly bags": {
+        "quoted": "0.04",
+        "state": "quoted",
+        "validated": "0.04"
+      },
+      "Reinforcement / backers": {
+        "quoted": "0.462294",
+        "state": "quoted",
+        "validated": "0.462294"
+      },
+      "Shank": {
+        "quoted": "0.1818",
+        "state": "quoted",
+        "validated": "0.1818"
+      },
+      "Sock lining / footbed": {
+        "quoted": "1.0914",
+        "state": "quoted",
+        "validated": "1.0914"
+      },
+      "Stitching / closing": {
+        "quoted": "2.208",
+        "state": "quoted",
+        "validated": "2.208"
+      },
+      "Tapes": {
+        "quoted": "0.1189",
+        "state": "quoted",
+        "validated": "0.1189"
+      },
+      "Testing": {
+        "quoted": "0.12",
+        "state": "quoted",
+        "validated": "0.12"
+      },
+      "Thread": {
+        "quoted": "0.2955",
+        "state": "quoted",
+        "validated": "0.2955"
+      },
+      "Tissue / stuffing": {
+        "quoted": "0.06",
+        "state": "quoted",
+        "validated": "0.06"
+      },
+      "Top-piece": {
+        "quoted": "0.1212",
+        "state": "quoted",
+        "validated": "0.1212"
+      },
+      "Upper material 1": {
+        "quoted": "9.5018352",
+        "state": "quoted",
+        "validated": "9.5018352"
+      },
+      "Upper material 2": {
+        "quoted": "1.921125",
+        "state": "quoted",
+        "validated": "1.921125"
+      }
+    },
+    "printed": {
+      "Adhesives / primers": "0.4",
+      "Adornments / trims": "0",
+      "Box toe": "0.22",
+      "Commissions (if any)": "0",
+      "Counter": "0.37",
+      "Cutting": "0.73",
+      "Factory overhead": "2.93",
+      "Factory profit": "2.25",
+      "Filler": "0.07",
+      "Finishing / packing": "0.79",
+      "Hardware (eyelets / buckles / zips)": "0.61",
+      "Heel": "1.13",
+      "Inner box": "0.86",
+      "Insole board": "0.36",
+      "Labels / hangtags / tickets": "0.11",
+      "Laces": "0",
+      "Lasting / assembly": "1.74",
+      "Lining": "3.15",
+      "Master carton (amortized / pair)": "0.27",
+      "Midsole / wedge": "0",
+      "Mold / tooling amortization": "0.13",
+      "Outsole": "2.39",
+      "Poly bags": "0.04",
+      "Reinforcement / backers": "0.46",
+      "Shank": "0.18",
+      "Sock lining / footbed": "1.09",
+      "Stitching / closing": "2.21",
+      "Tapes": "0.12",
+      "Testing": "0.12",
+      "Thread": "0.3",
+      "Tissue / stuffing": "0.06",
+      "Top-piece": "0.12",
+      "Upper material 1": "9.5",
+      "Upper material 2": "1.92"
+    },
+    "subtotals": {
+      "bottom": {
+        "quoted": "4.6484766",
+        "validated": "4.6484766"
+      },
+      "labor": {
+        "quoted": "5.472",
+        "validated": "5.472"
+      },
+      "packaging": {
+        "quoted": "1.33553",
+        "validated": "1.33553"
+      },
+      "upper": {
+        "quoted": "17.7466392",
+        "validated": "17.7466392"
+      }
+    },
+    "usd": {
+      "currency": "USD",
+      "fob": "34.62",
+      "fob_quoted": "34.62",
+      "rounding": "-0.02",
+      "values": {
+        "commissions": "0",
+        "labor_cutting": "0.73",
+        "labor_finishing": "0.79",
+        "labor_lasting": "1.74",
+        "labor_stitching": "2.21",
+        "materials_bottom": "4.65",
+        "materials_upper": "17.75",
+        "mold": "0.13",
+        "overhead": "2.93",
+        "packaging": "1.34",
+        "profit": "2.25",
+        "testing": "0.12"
+      }
+    },
+    "values": {
+      "commissions": "0",
+      "labor_cutting": "0.728",
+      "labor_finishing": "0.792",
+      "labor_lasting": "1.744",
+      "labor_stitching": "2.208",
+      "materials_bottom": "4.6484766",
+      "materials_upper": "17.7466392",
+      "mold": "0.125",
+      "overhead": "2.926047159",
+      "packaging": "1.33553",
+      "profit": "2.24900850713",
+      "testing": "0.12"
+    }
+  },
+  "faults": [],
+  "quote": {
+    "breakdown": {
+      "bottom": [
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Outsole",
+          "note": null,
+          "spec": null,
+          "unit": "pair",
+          "unit_price": {
+            "state": "quoted",
+            "value": "2.39"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "not_applicable",
+            "value": null
+          },
+          "name": "Midsole / wedge",
+          "note": null,
+          "spec": null,
+          "unit": null,
+          "unit_price": {
+            "state": "not_applicable",
+            "value": null
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "not_applicable",
+            "value": null
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "0.499"
+          },
+          "name": "Insole board",
+          "note": null,
+          "spec": null,
+          "unit": "sqft",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.66"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.09"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Shank",
+          "note": null,
+          "spec": null,
+          "unit": "pair",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.18"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.01"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Heel",
+          "note": null,
+          "spec": null,
+          "unit": "pair",
+          "unit_price": {
+            "state": "quoted",
+            "value": "1.12"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.01"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Top-piece",
+          "note": null,
+          "spec": null,
+          "unit": "pair",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.12"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.01"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "0.308"
+          },
+          "name": "Filler",
+          "note": null,
+          "spec": null,
+          "unit": "sqft",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.20"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.06"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "40"
+          },
+          "name": "Adhesives / primers",
+          "note": null,
+          "spec": null,
+          "unit": "gram",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.01"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        }
+      ],
+      "commissions": {
+        "name": "Commissions (if any)",
+        "note": null,
+        "party": null,
+        "quoted_amount": "0",
+        "rate": {
+          "state": "quoted",
+          "value": "0"
+        },
+        "stated_base": null,
+        "validated_rate": null
+      },
+      "labor": [
+        {
+          "minutes": {
+            "state": "quoted",
+            "value": "9.1"
+          },
+          "name": "Cutting",
+          "note": null,
+          "rate_per_minute": {
+            "state": "quoted",
+            "value": "0.0800"
+          },
+          "validated_cost": null
+        },
+        {
+          "minutes": {
+            "state": "quoted",
+            "value": "27.6"
+          },
+          "name": "Stitching / closing",
+          "note": null,
+          "rate_per_minute": {
+            "state": "quoted",
+            "value": "0.0800"
+          },
+          "validated_cost": null
+        },
+        {
+          "minutes": {
+            "state": "quoted",
+            "value": "21.8"
+          },
+          "name": "Lasting / assembly",
+          "note": null,
+          "rate_per_minute": {
+            "state": "quoted",
+            "value": "0.0800"
+          },
+          "validated_cost": null
+        },
+        {
+          "minutes": {
+            "state": "quoted",
+            "value": "9.9"
+          },
+          "name": "Finishing / packing",
+          "note": null,
+          "rate_per_minute": {
+            "state": "quoted",
+            "value": "0.0800"
+          },
+          "validated_cost": null
+        }
+      ],
+      "mold": {
+        "amortization_volume": {
+          "state": "quoted",
+          "value": "20000"
+        },
+        "mold_cost": {
+          "state": "quoted",
+          "value": "2500"
+        },
+        "name": "Mold / tooling amortization",
+        "note": null,
+        "validated_cost": null
+      },
+      "overhead": {
+        "name": "Factory overhead",
+        "note": null,
+        "party": null,
+        "quoted_amount": "2.93",
+        "rate": {
+          "state": "quoted",
+          "value": "0.105"
+        },
+        "stated_base": [
+          "bottom",
+          "labor",
+          "upper"
+        ],
+        "validated_rate": null
+      },
+      "packaging": [
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Inner box",
+          "note": null,
+          "spec": null,
+          "unit": "piece",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.86"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "2"
+          },
+          "name": "Tissue / stuffing",
+          "note": null,
+          "spec": null,
+          "unit": "piece",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.03"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Labels / hangtags / tickets",
+          "note": null,
+          "spec": null,
+          "unit": "set",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.11"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Poly bags",
+          "note": null,
+          "spec": null,
+          "unit": "piece",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.04"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "0.167"
+          },
+          "name": "Master carton (amortized / pair)",
+          "note": null,
+          "spec": null,
+          "unit": "piece",
+          "unit_price": {
+            "state": "quoted",
+            "value": "1.59"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        }
+      ],
+      "pairs_per_price_unit": 1,
+      "profit": {
+        "name": "Factory profit",
+        "note": null,
+        "party": null,
+        "quoted_amount": "2.25",
+        "rate": {
+          "state": "quoted",
+          "value": "0.070"
+        },
+        "stated_base": [
+          "bottom",
+          "labor",
+          "overhead",
+          "packaging",
+          "upper"
+        ],
+        "validated_rate": null
+      },
+      "testing": {
+        "amount": {
+          "state": "quoted",
+          "value": "0.12"
+        },
+        "basis": "per test plan",
+        "name": "Testing",
+        "note": null,
+        "validated_cost": null
+      },
+      "upper": [
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "3.302"
+          },
+          "name": "Upper material 1",
+          "note": null,
+          "spec": null,
+          "unit": "sqft",
+          "unit_price": {
+            "state": "quoted",
+            "value": "2.64"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.09"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "0.625"
+          },
+          "name": "Upper material 2",
+          "note": null,
+          "spec": null,
+          "unit": "sqft",
+          "unit_price": {
+            "state": "quoted",
+            "value": "2.82"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.09"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "3.030"
+          },
+          "name": "Lining",
+          "note": null,
+          "spec": null,
+          "unit": "sqft",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.99"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.05"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Sock lining / footbed",
+          "note": null,
+          "spec": null,
+          "unit": "pair",
+          "unit_price": {
+            "state": "quoted",
+            "value": "1.07"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.02"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1.223"
+          },
+          "name": "Reinforcement / backers",
+          "note": null,
+          "spec": null,
+          "unit": "sqft",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.36"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.05"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Box toe",
+          "note": null,
+          "spec": null,
+          "unit": "pair",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.22"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.01"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Counter",
+          "note": null,
+          "spec": null,
+          "unit": "pair",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.37"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0.01"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "29.550"
+          },
+          "name": "Thread",
+          "note": null,
+          "spec": null,
+          "unit": "metre",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.01"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "2.378"
+          },
+          "name": "Tapes",
+          "note": null,
+          "spec": null,
+          "unit": "metre",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.05"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "quoted",
+            "value": "1"
+          },
+          "name": "Hardware (eyelets / buckles / zips)",
+          "note": null,
+          "spec": null,
+          "unit": "piece",
+          "unit_price": {
+            "state": "quoted",
+            "value": "0.61"
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "quoted",
+            "value": "0"
+          }
+        },
+        {
+          "consumption": {
+            "state": "not_applicable",
+            "value": null
+          },
+          "name": "Laces",
+          "note": null,
+          "spec": null,
+          "unit": null,
+          "unit_price": {
+            "state": "not_applicable",
+            "value": null
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "not_applicable",
+            "value": null
+          }
+        },
+        {
+          "consumption": {
+            "state": "not_applicable",
+            "value": null
+          },
+          "name": "Adornments / trims",
+          "note": null,
+          "spec": null,
+          "unit": null,
+          "unit_price": {
+            "state": "not_applicable",
+            "value": null
+          },
+          "validated_cost": null,
+          "waste": {
+            "state": "not_applicable",
+            "value": null
+          }
+        }
+      ]
+    },
+    "conditions": {
+      "currency": {
+        "currency": "USD",
+        "exchange_basis": "Quoted in USD; RMB moves absorbed for the validity period"
+      },
+      "incoterm": {
+        "port": "Yantian (Shenzhen)",
+        "term": "FOB"
+      },
+      "mold_ownership": "Molds become the buyer's property once amortized (stated in this quote)",
+      "payment_terms": "30% deposit, 70% against copy B/L",
+      "quantity_pairs": 1800,
+      "size_run": {
+        "pairs": {
+          "10": 200,
+          "6": 300,
+          "7": 500,
+          "8": 500,
+          "9": 300
+        },
+        "scale": "US women"
+      },
+      "tooling_amortization_volume": 20000,
+      "validity_date": "2027-04-30"
+    },
+    "factory_id": "CN",
+    "quote_id": "CN_S02",
+    "quoted_lead_time_days": 70,
+    "quoted_moq_pairs": 1200,
+    "received": "2027-01-22",
+    "stated_fob": "34.62",
+    "style_id": "S02"
+  },
+  "remarks": null,
+  "seed": 20270104
+}
